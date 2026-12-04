@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+:root {
+  --citadel-midnight: #1B1537;
+  --citadel-imperial: #28125D;
+  --citadel-crimson: #551323;
+  --citadel-crimson-hover: #6d192e;
+  --citadel-surface: #FAF9FC;
+  --citadel-surface-alt: #F2EFF8;
+  --citadel-border: #DDD6EA;
+  --citadel-muted: #564D6E;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--citadel-surface);
+    color: var(--citadel-midnight);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  :where(a, button, input, select, textarea, summary):focus-visible {
+    outline: 3px solid var(--citadel-imperial);
+    outline-offset: 2px;
+  }
+
+  input,
+  select,
+  textarea {
+    font: inherit;
+    font-size: max(1rem, 1em);
+    accent-color: var(--citadel-crimson);
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]),
+  select {
+    min-block-size: 48px;
+  }
+}
+
+/* Accessible Visually Hidden & Skip Link (Modern Web Guidance) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 100;
+  background: var(--citadel-crimson);
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  font-weight: 700;
+  outline: 3px solid #ffffff;
+  box-shadow: 0 10px 25px rgb(27 21 55 / 0.45);
+}
+
+/* Signature Citadel Gradients */
+.bg-citadel-hero {
+  background:
+    radial-gradient(circle at 82% 18%, rgb(85 19 35 / 0.75) 0%, transparent 48%),
+    radial-gradient(circle at 15% 85%, rgb(40 18 93 / 0.9) 0%, transparent 55%),
+    linear-gradient(135deg, #1B1537 0%, #28125D 55%, #551323 100%);
+}
+
+.bg-citadel-panel {
+  background: linear-gradient(145deg, #1B1537 0%, #28125D 68%, #551323 100%);
+}
+
+/* Active Navigation Indicator (Non-color shape + >= 3:1 contrast) */
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: 0.75rem;
+  color: rgb(255 255 255 / 0.86);
+  font-weight: 500;
+  transition: color 150ms ease;
+}
+
+.nav-link:hover {
+  color: #ffffff;
+}
+
+.nav-link[aria-current="page"] {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.nav-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0.5rem;
+  inset-block-end: 0.25rem;
+  border-block-end: 3px solid #f59e0b;
+  border-radius: 2px;
+}
+
+/* Accessible Tablist Indicator */
+[role="tab"] {
+  position: relative;
+  min-block-size: 44px;
+  flex: none;
+}
+
+[role="tab"][aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 3px solid var(--citadel-crimson);
+}
+
+/* Container-Query Responsive Data Table */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+  border-radius: 0.875rem;
+  border: 1px solid var(--citadel-border);
+  background: #ffffff;
+}
+
+.table-wrapper table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.table-wrapper thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: #1B1537;
+  color: #ffffff;
+}
+
+@container (width < 640px) {
+  .responsive-stack-table,
+  .responsive-stack-table thead,
+  .responsive-stack-table tbody,
+  .responsive-stack-table tr,
+  .responsive-stack-table th,
+  .responsive-stack-table td {
+    display: block;
+  }
+
+  .responsive-stack-table thead {
+    display: none;
+  }
+
+  .responsive-stack-table tbody tr {
+    margin: 0.75rem;
+    border: 1px solid var(--citadel-border);
+    border-radius: 0.75rem;
+    overflow: hidden;
+  }
+
+  .responsive-stack-table tbody th {
+    background: var(--citadel-surface-alt);
+    font-weight: 700;
+  }
+
+  .responsive-stack-table tbody td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+    color: var(--citadel-imperial);
+  }
+}
+
+/* Native <dialog> Backdrop */
+dialog::backdrop {
+  background: rgb(27 21 55 / 0.72);
+  backdrop-filter: blur(4px);
+}
