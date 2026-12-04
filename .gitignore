@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+.env*.local
+.data/
+.DS_Store
+__pycache__/
+*.tsbuildinfo
+next-env.d.ts
+
+# Unrelated local RCL planner workspace files
+RCL*
+generate_rcl_planner.py
+live_sheet_snapshot.json
