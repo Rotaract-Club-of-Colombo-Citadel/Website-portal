@@ -107,13 +107,13 @@ function StatusTrackerInner() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-14">
-      <div className="rounded-3xl border border-[#DDD6EA] bg-white p-6 shadow-xs sm:p-8">
+      <div className="rounded-3xl border border-white/10 bg-[#28125d]/45 p-6 shadow-2xl backdrop-blur-md sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-xs font-extrabold tracking-widest text-[#551323] uppercase">
+            <p className="text-xs font-semibold tracking-[0.2em] text-[#e06d88] uppercase">
               Onboarding Portal
             </p>
-            <h1 className="mt-1 text-2xl font-black text-[#1B1537] sm:text-3xl">
+            <h1 className="mt-1 font-display text-2xl tracking-wide uppercase text-white sm:text-3xl">
               Applicant Status Tracker
             </h1>
           </div>
@@ -125,7 +125,7 @@ function StatusTrackerInner() {
               setCode("RACC-2601");
               runLookup("shayne.silva@example.com", "RACC-2601");
             }}
-            className="rounded-lg border border-[#28125D]/25 bg-[#F2EFF8] px-3 py-2 text-xs font-bold text-[#28125D] hover:bg-[#28125D] hover:text-white"
+            className="rounded-full border border-white/20 bg-[#140f2b]/70 px-4 py-2 text-xs font-semibold text-white hover:border-[#e06d88] hover:bg-[#28125D]"
           >
             Try Sample Applicant (RACC-2601)
           </button>
@@ -141,7 +141,7 @@ function StatusTrackerInner() {
           <div className="sm:col-span-6">
             <label
               htmlFor="track-email"
-              className="mb-1 block text-xs font-bold text-[#1B1537] uppercase"
+              className="mb-1.5 block text-xs font-semibold tracking-wider text-white/80 uppercase"
             >
               Application Email
             </label>
@@ -156,14 +156,14 @@ function StatusTrackerInner() {
               autoCapitalize="none"
               spellCheck={false}
               placeholder="you@example.com"
-              className="w-full rounded-xl border border-[#767676] px-3.5 py-2.5 text-sm"
+              className="w-full rounded-xl border border-white/15 bg-[#140f2b]/80 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40"
             />
           </div>
 
           <div className="sm:col-span-4">
             <label
               htmlFor="track-code"
-              className="mb-1 block text-xs font-bold text-[#1B1537] uppercase"
+              className="mb-1.5 block text-xs font-semibold tracking-wider text-white/80 uppercase"
             >
               Reference Code
             </label>
@@ -177,7 +177,7 @@ function StatusTrackerInner() {
               autoCapitalize="characters"
               spellCheck={false}
               placeholder="RACC-2601"
-              className="w-full rounded-xl border border-[#767676] px-3.5 py-2.5 font-mono text-sm uppercase"
+              className="w-full rounded-xl border border-white/15 bg-[#140f2b]/80 px-3.5 py-2.5 font-mono text-sm uppercase text-white placeholder:text-white/40"
             />
           </div>
 
@@ -185,7 +185,7 @@ function StatusTrackerInner() {
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex min-h-[48px] w-full items-center justify-center gap-1.5 rounded-xl bg-[#551323] px-4 py-2.5 text-sm font-extrabold text-white hover:bg-[#6d192e]"
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-1.5 rounded-full bg-[#551323] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#721a30]"
             >
               <Search className="h-4 w-4" aria-hidden="true" />
               {loading ? "..." : "Track"}
@@ -196,7 +196,7 @@ function StatusTrackerInner() {
         {error && (
           <div
             role="alert"
-            className="mt-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-800"
+            className="mt-5 rounded-xl border border-rose-400/30 bg-[#551323]/60 p-4 text-sm font-semibold text-rose-100"
           >
             {error}
           </div>
@@ -206,33 +206,33 @@ function StatusTrackerInner() {
       {app && (
         <div className="mt-8 space-y-6">
           {/* Progress Card */}
-          <div className="rounded-3xl border border-[#DDD6EA] bg-white p-6 shadow-xs sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#DDD6EA] pb-5">
+          <div className="rounded-3xl border border-white/10 bg-[#28125d]/45 p-6 shadow-2xl backdrop-blur-md sm:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
               <div>
-                <span className="font-mono text-xs font-bold text-[#551323]">
+                <span className="font-mono text-xs font-bold text-[#e06d88]">
                   {app.reference_code}
                 </span>
-                <h2 className="text-2xl font-black text-[#1B1537]">
+                <h2 className="font-heading text-2xl font-bold text-white">
                   {app.full_name}
                 </h2>
-                <p className="text-xs text-[#564D6E]">
+                <p className="text-xs text-white/65">
                   Preferred Avenues: {app.preferred_avenues.join(" • ")}
                 </p>
               </div>
 
-              <div className="rounded-2xl bg-[#1B1537] px-5 py-3 text-white">
-                <span className="block text-[11px] text-rose-200 uppercase">
+              <div className="rounded-2xl border border-white/15 bg-[#140f2b] px-5 py-3 text-white">
+                <span className="block text-[11px] text-[#e06d88] uppercase">
                   Orientation Eligibility Score
                 </span>
                 <span className="mt-0.5 flex items-center gap-2 text-xl font-black">
-                  <Award className="h-5 w-5 text-amber-300" aria-hidden="true" />
+                  <Award className="h-5 w-5 text-[#e06d88]" aria-hidden="true" />
                   {app.orientationScore} / 2 Events Attended
                 </span>
               </div>
             </div>
 
             {app.stage === "REJECTED" ? (
-              <div className="mt-6 rounded-xl bg-stone-100 p-4 text-sm text-stone-700">
+              <div className="mt-6 rounded-xl border border-white/10 bg-[#140f2b]/70 p-4 text-sm text-white/75">
                 This application is currently closed for the active intake
                 window. Reach out to our Membership Director for future intakes.
               </div>
@@ -248,29 +248,29 @@ function StatusTrackerInner() {
                         aria-current={current ? "step" : undefined}
                         className={`rounded-2xl border p-4 ${
                           current
-                            ? "border-[#551323] bg-[#551323]/8"
+                            ? "border-[#551323] bg-[#551323]/40"
                             : done
-                            ? "border-[#28125D]/30 bg-[#F2EFF8]"
-                            : "border-[#DDD6EA] bg-[#FAF9FC]"
+                            ? "border-white/20 bg-[#28125d]/70"
+                            : "border-white/10 bg-[#140f2b]/60"
                         }`}
                       >
-                        <div className="flex items-center gap-2 text-xs font-extrabold">
+                        <div className="flex items-center gap-2 text-xs font-bold">
                           {done ? (
                             <CheckCircle2
-                              className="h-4 w-4 text-[#28125D]"
+                              className="h-4 w-4 text-emerald-400"
                               aria-hidden="true"
                             />
                           ) : (
                             <Clock
                               className={`h-4 w-4 ${
-                                current ? "text-[#551323]" : "text-[#564D6E]"
+                                current ? "text-[#e06d88]" : "text-white/50"
                               }`}
                               aria-hidden="true"
                             />
                           )}
-                          <span className="text-[#1B1537]">Step {idx + 1}</span>
+                          <span className="text-white/75">Step {idx + 1}</span>
                         </div>
-                        <p className="mt-1.5 text-sm font-bold text-[#1B1537]">
+                        <p className="mt-1.5 text-sm font-bold text-white">
                           {s.label}
                         </p>
                       </li>
@@ -281,8 +281,8 @@ function StatusTrackerInner() {
             )}
 
             {app.interview_at && (
-              <div className="mt-6 rounded-xl border border-[#28125D]/25 bg-[#F2EFF8] p-4 text-sm">
-                <strong className="text-[#1B1537]">Scheduled Interview:</strong>{" "}
+              <div className="mt-6 rounded-xl border border-white/15 bg-[#140f2b]/75 p-4 text-sm text-white/85">
+                <strong className="text-[#e06d88]">Scheduled Interview:</strong>{" "}
                 {new Date(app.interview_at).toLocaleString("en-GB", {
                   dateStyle: "full",
                   timeStyle: "short",
@@ -294,17 +294,17 @@ function StatusTrackerInner() {
           {/* Step 2 Secondary District Registration Form (Unlocked at Interview / Orientation) */}
           {(app.stage === "ORIENTATION" ||
             app.stage === "INTERVIEW_SCHEDULED") && (
-            <div className="rounded-3xl border border-[#DDD6EA] bg-white p-6 shadow-xs sm:p-8">
+            <div className="rounded-3xl border border-white/10 bg-[#28125d]/45 p-6 shadow-2xl backdrop-blur-md sm:p-8">
               <div className="flex items-start gap-3">
                 <FileCheck2
-                  className="mt-1 h-6 w-6 shrink-0 text-[#28125D]"
+                  className="mt-1 h-6 w-6 shrink-0 text-[#e06d88]"
                   aria-hidden="true"
                 />
                 <div>
-                  <h3 className="text-lg font-black text-[#1B1537]">
+                  <h3 className="font-heading text-lg font-bold text-white">
                     Stage 2: District 3220 Induction Details
                   </h3>
-                  <p className="text-sm text-[#564D6E]">
+                  <p className="text-sm text-white/70">
                     {app.hasSubmittedDistrictDetails
                       ? "Your District registration details are on file! You may update them below if needed."
                       : "Now that you have progressed to onboarding, please submit your DOB and NIC/Passport for official Rotary International registration."}
@@ -315,7 +315,7 @@ function StatusTrackerInner() {
               {detailsSaved && (
                 <div
                   role="status"
-                  className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm font-bold text-emerald-800"
+                  className="mt-4 rounded-xl border border-emerald-400/30 bg-emerald-950/50 p-3 text-sm font-bold text-emerald-200"
                 >
                   District registration details saved!
                 </div>
@@ -328,7 +328,7 @@ function StatusTrackerInner() {
                 <div>
                   <label
                     htmlFor="orient-dob"
-                    className="mb-1 block text-sm font-bold text-[#1B1537]"
+                    className="mb-1.5 block text-xs font-semibold tracking-wider text-white/80 uppercase"
                   >
                     Date of Birth <span aria-hidden="true">*</span>
                   </label>
@@ -338,14 +338,14 @@ function StatusTrackerInner() {
                     type="date"
                     required
                     defaultValue="2003-05-24"
-                    className="w-full rounded-xl border border-[#767676] px-3.5 py-2.5"
+                    className="w-full rounded-xl border border-white/15 bg-[#140f2b]/80 px-3.5 py-2.5 text-sm text-white"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="orient-nic"
-                    className="mb-1 block text-sm font-bold text-[#1B1537]"
+                    className="mb-1.5 block text-xs font-semibold tracking-wider text-white/80 uppercase"
                   >
                     NIC or Passport Number <span aria-hidden="true">*</span>
                   </label>
@@ -357,14 +357,14 @@ function StatusTrackerInner() {
                     autoCorrect="off"
                     spellCheck={false}
                     placeholder="e.g. 200314502918"
-                    className="w-full rounded-xl border border-[#767676] px-3.5 py-2.5"
+                    className="w-full rounded-xl border border-white/15 bg-[#140f2b]/80 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="orient-photo"
-                    className="mb-1 block text-sm font-bold text-[#1B1537]"
+                    className="mb-1.5 block text-xs font-semibold tracking-wider text-white/80 uppercase"
                   >
                     Formal Headshot Link (Drive / Cloud URL)
                   </label>
@@ -373,14 +373,14 @@ function StatusTrackerInner() {
                     name="photo_url"
                     type="url"
                     placeholder="https://..."
-                    className="w-full rounded-xl border border-[#767676] px-3.5 py-2.5"
+                    className="w-full rounded-xl border border-white/15 bg-[#140f2b]/80 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="orient-cv"
-                    className="mb-1 block text-sm font-bold text-[#1B1537]"
+                    className="mb-1.5 block text-xs font-semibold tracking-wider text-white/80 uppercase"
                   >
                     CV / LinkedIn Profile URL (Optional)
                   </label>
@@ -389,7 +389,7 @@ function StatusTrackerInner() {
                     name="cv_url"
                     type="url"
                     placeholder="https://linkedin.com/in/..."
-                    className="w-full rounded-xl border border-[#767676] px-3.5 py-2.5"
+                    className="w-full rounded-xl border border-white/15 bg-[#140f2b]/80 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40"
                   />
                 </div>
 
@@ -397,7 +397,7 @@ function StatusTrackerInner() {
                   <button
                     type="submit"
                     disabled={savingDetails}
-                    className="min-h-[48px] rounded-xl bg-[#28125D] px-6 py-3 text-sm font-extrabold text-white hover:bg-[#1B1537]"
+                    className="min-h-[48px] rounded-full bg-[#551323] px-6 py-3 text-sm font-semibold text-white hover:bg-[#721a30]"
                   >
                     {savingDetails
                       ? "Saving Details..."

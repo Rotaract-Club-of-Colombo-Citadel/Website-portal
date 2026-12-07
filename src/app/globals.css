@@ -1,21 +1,59 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Phonk";
+  src: url("/fonts/Phonk Contrast DEMO.otf") format("opentype");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020, U+0030-0039, U+0041-005A, U+0061-007A;
+}
+
+@font-face {
+  font-family: "Nexa";
+  src: url("/fonts/Nexa-Heavy.ttf") format("truetype");
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --color-midnight: #1b1537;
+  --color-indigo-royal: #28125d;
+  --color-crimson: #551323;
+  --color-crimson-bright: #8c213b;
+  --color-crimson-soft: #e06d88;
+
+  --font-display: "Phonk", var(--font-montserrat), sans-serif;
+  --font-avenue: "Nexa", var(--font-montserrat), sans-serif;
+  --font-heading: var(--font-montserrat), sans-serif;
+  --font-sans: var(--font-poppins), sans-serif;
+}
+
 :root {
-  --citadel-midnight: #1B1537;
-  --citadel-imperial: #28125D;
+  --citadel-midnight: #1b1537;
+  --citadel-imperial: #28125d;
   --citadel-crimson: #551323;
-  --citadel-crimson-hover: #6d192e;
-  --citadel-surface: #FAF9FC;
-  --citadel-surface-alt: #F2EFF8;
-  --citadel-border: #DDD6EA;
-  --citadel-muted: #564D6E;
+  --citadel-crimson-hover: #721a30;
+  --citadel-crimson-soft: #e06d88;
+  --citadel-surface: #1b1537;
+  --citadel-surface-alt: #140f2b;
+  --citadel-border: rgb(255 255 255 / 0.12);
+  --citadel-muted: rgb(255 255 255 / 0.68);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--citadel-surface);
-    color: var(--citadel-midnight);
+    background-color: #1b1537;
+    color: #f8f7fc;
+  }
+
+  body {
+    background-color: #1b1537;
+    color: #f8f7fc;
+    font-family: var(--font-poppins), -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: hidden;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -32,7 +70,7 @@
   }
 
   :where(a, button, input, select, textarea, summary):focus-visible {
-    outline: 3px solid var(--citadel-imperial);
+    outline: 3px solid #e06d88;
     outline-offset: 2px;
   }
 
@@ -46,11 +84,64 @@
 
   input:not([type="checkbox"]):not([type="radio"]),
   select {
-    min-block-size: 48px;
+    min-block-size: 46px;
   }
 }
 
-/* Accessible Visually Hidden & Skip Link (Modern Web Guidance) */
+.font-display {
+  font-family: "Phonk", var(--font-montserrat), sans-serif;
+  font-weight: 900;
+}
+
+.font-avenue {
+  font-family: "Nexa", var(--font-montserrat), sans-serif;
+}
+
+.font-heading {
+  font-family: var(--font-montserrat), sans-serif;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes preloaderPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+.animate-preloader-pulse {
+  animation: preloaderPulse 2.2s ease-in-out infinite;
+}
+
+.portrait-fade-mask {
+  -webkit-mask-image: linear-gradient(to bottom, black 62%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 62%, transparent 100%);
+}
+
+/* Accessible Visually Hidden & Skip Link */
 .visually-hidden:where(:not(:focus-within, :active)) {
   position: absolute !important;
   clip-path: inset(50%) !important;
@@ -74,49 +165,19 @@
   border-radius: 0.5rem;
   font-weight: 700;
   outline: 3px solid #ffffff;
-  box-shadow: 0 10px 25px rgb(27 21 55 / 0.45);
+  box-shadow: 0 10px 25px rgb(27 21 55 / 0.65);
 }
 
 /* Signature Citadel Gradients */
 .bg-citadel-hero {
   background:
-    radial-gradient(circle at 82% 18%, rgb(85 19 35 / 0.75) 0%, transparent 48%),
-    radial-gradient(circle at 15% 85%, rgb(40 18 93 / 0.9) 0%, transparent 55%),
-    linear-gradient(135deg, #1B1537 0%, #28125D 55%, #551323 100%);
+    radial-gradient(circle at 82% 18%, rgb(85 19 35 / 0.7) 0%, transparent 48%),
+    radial-gradient(circle at 15% 85%, rgb(40 18 93 / 0.85) 0%, transparent 55%),
+    linear-gradient(135deg, #1b1537 0%, #28125d 55%, #551323 100%);
 }
 
 .bg-citadel-panel {
-  background: linear-gradient(145deg, #1B1537 0%, #28125D 68%, #551323 100%);
-}
-
-/* Active Navigation Indicator (Non-color shape + >= 3:1 contrast) */
-.nav-link {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  min-block-size: 44px;
-  padding-inline: 0.75rem;
-  color: rgb(255 255 255 / 0.86);
-  font-weight: 500;
-  transition: color 150ms ease;
-}
-
-.nav-link:hover {
-  color: #ffffff;
-}
-
-.nav-link[aria-current="page"] {
-  color: #ffffff;
-  font-weight: 700;
-}
-
-.nav-link[aria-current="page"]::after {
-  content: "";
-  position: absolute;
-  inset-inline: 0.5rem;
-  inset-block-end: 0.25rem;
-  border-block-end: 3px solid #f59e0b;
-  border-radius: 2px;
+  background: linear-gradient(145deg, #28125d 0%, #1f1347 55%, #1b1537 100%);
 }
 
 /* Accessible Tablist Indicator */
@@ -130,17 +191,18 @@
   content: "";
   position: absolute;
   inset: auto 0 0;
-  border-block-end: 3px solid var(--citadel-crimson);
+  border-block-end: 3px solid #e06d88;
 }
 
-/* Container-Query Responsive Data Table */
+/* Container-Query Responsive Data Table (Dark Glassmorphic) */
 .table-wrapper {
   overflow: auto;
   max-inline-size: 100%;
   container-type: inline-size;
-  border-radius: 0.875rem;
-  border: 1px solid var(--citadel-border);
-  background: #ffffff;
+  border-radius: 1rem;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  background: rgb(40 18 93 / 0.35);
+  backdrop-filter: blur(12px);
 }
 
 .table-wrapper table {
@@ -153,7 +215,7 @@
   position: sticky;
   inset-block-start: 0;
   z-index: 2;
-  background: #1B1537;
+  background: #140f2b;
   color: #ffffff;
 }
 
@@ -173,25 +235,45 @@
 
   .responsive-stack-table tbody tr {
     margin: 0.75rem;
-    border: 1px solid var(--citadel-border);
+    border: 1px solid rgb(255 255 255 / 0.12);
     border-radius: 0.75rem;
     overflow: hidden;
+    background: rgb(27 21 55 / 0.75);
   }
 
   .responsive-stack-table tbody th {
-    background: var(--citadel-surface-alt);
+    background: rgb(40 18 93 / 0.6);
     font-weight: 700;
   }
 
   .responsive-stack-table tbody td[data-label]::before {
     content: attr(data-label) ": ";
     font-weight: 600;
-    color: var(--citadel-imperial);
+    color: #e06d88;
   }
 }
 
 /* Native <dialog> Backdrop */
 dialog::backdrop {
-  background: rgb(27 21 55 / 0.72);
-  backdrop-filter: blur(4px);
+  background: rgb(10 6 28 / 0.78);
+  backdrop-filter: blur(6px);
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #140f2b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #28125d;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #551323;
 }

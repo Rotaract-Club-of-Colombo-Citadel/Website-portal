@@ -1,9 +1,18 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
-import { Menu, QrCode, Shield, LogOut, UserCheck, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  LogOut,
+  Menu,
+  QrCode,
+  Shield,
+  UserCheck,
+  X,
+} from "lucide-react";
 import type { Member } from "@/lib/types";
 import { canAccessAdmin, ROLE_LABELS } from "@/lib/rbac";
 
@@ -22,7 +31,7 @@ interface SiteHeaderProps {
 
 const PRIMARY_LINKS = [
   { href: "/", label: "Home" },
-  { href: "/about", label: "Our Story & Board" },
+  { href: "/about", label: "About & Board" },
   { href: "/work", label: "Our Work" },
   { href: "/events", label: "Events" },
   { href: "/partner", label: "Partner" },
@@ -66,23 +75,26 @@ export function SiteHeader({
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#1B1537]/95 text-white backdrop-blur-md">
-      {/* Top District & Role Switcher Utility Strip */}
-      <div className="border-b border-white/10 bg-[#28125D]/70 px-4 py-1.5 text-xs">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-white/85">
-            <span className="inline-block h-2 w-2 rounded-full bg-[#551323] ring-2 ring-rose-300/50" />
-            <span className="font-semibold tracking-wide">
-              ROTARY INTERNATIONAL DISTRICT 3220
+    <>
+      {/* Slim Preview Role Utility Strip */}
+      <div className="relative z-40 border-b border-white/10 bg-[#1b1537]/95 px-4 py-1.5 text-xs">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-white/75">
+            <span className="inline-block h-2 w-2 rounded-full bg-[#e06d88] ring-2 ring-[#551323]/60" />
+            <span className="font-heading text-[11px] font-bold tracking-wider uppercase text-white/85">
+              RI District 3220
             </span>
-            <span className="hidden text-white/50 sm:inline">•</span>
-            <span className="hidden text-white/80 sm:inline">
+            <span className="hidden text-white/35 sm:inline">•</span>
+            <span className="hidden text-[11px] text-white/65 sm:inline">
               RI Year {riYear}
             </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <label htmlFor="quick-role-switcher" className="text-white/75">
+            <label
+              htmlFor="quick-role-switcher"
+              className="text-[11px] font-medium text-white/65"
+            >
               Preview Role:
             </label>
             <select
@@ -94,11 +106,17 @@ export function SiteHeader({
                 if (!val) handleLogout();
                 else handleDemoSwitch(val);
               }}
-              className="min-h-[30px]! rounded border border-white/20 bg-[#1B1537] px-2 py-0.5 text-xs text-white"
+              className="min-h-[28px]! rounded-full border border-white/15 bg-[#28125d]/70 px-3 py-0.5 text-[11px] font-medium text-white backdrop-blur-md transition-colors hover:border-[#e06d88]/60"
             >
-              <option value="">Public Visitor (Signed Out)</option>
+              <option value="" className="bg-[#1b1537] text-white">
+                Public Visitor (Signed Out)
+              </option>
               {demoAccounts.map((acc) => (
-                <option key={acc.id} value={acc.id}>
+                <option
+                  key={acc.id}
+                  value={acc.id}
+                  className="bg-[#1b1537] text-white"
+                >
                   {ROLE_LABELS[acc.role]} — {acc.full_name}
                   {acc.avenue ? ` (${acc.avenue})` : ""}
                 </option>
@@ -108,27 +126,29 @@ export function SiteHeader({
         </div>
       </div>
 
-      {/* Main Navigation Row */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
-        <Link
-          href="/"
-          className="flex items-center gap-3 rounded-lg py-1 focus-visible:outline-white"
+      {/* Floating Rounded Pill Navbar */}
+      <header className="sticky top-3 z-40 mx-auto w-full max-w-6xl px-4">
+        <nav
+          aria-label="Primary Navigation"
+          className="flex items-center justify-between gap-4 rounded-full border border-white/15 bg-[#1b1537]/85 px-4 py-2 shadow-[0_12px_40px_rgba(10,6,28,0.65)] backdrop-blur-xl md:px-6"
         >
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#551323] to-[#28125D] font-black tracking-tight text-white ring-1 ring-white/25">
-            RC
-          </div>
-          <div>
-            <span className="block text-sm font-extrabold tracking-tight sm:text-base">
-              Rotaract Colombo Citadel
-            </span>
-            <span className="block text-[11px] text-white/70">
-              Service Above Self • Est. 2016
-            </span>
-          </div>
-        </Link>
+          {/* Logo */}
+          <Link
+            href="/"
+            className="flex shrink-0 items-center gap-3 rounded-full"
+          >
+            <Image
+              src="/logos/Club Logo White.png"
+              alt="Rotaract Club of Colombo Citadel"
+              width={160}
+              height={48}
+              className="h-40 w-auto object-contain md:h-11"
+              priority
+            />
+          </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
-          <ul className="flex items-center gap-1">
+          {/* Desktop Navigation */}
+          <ul className="hidden items-center gap-6 lg:flex">
             {PRIMARY_LINKS.map((item) => {
               const isCurrent =
                 item.href === "/"
@@ -140,155 +160,218 @@ export function SiteHeader({
                   <Link
                     href={item.href}
                     aria-current={isCurrent ? "page" : undefined}
-                    className="nav-link text-sm"
+                    className={`relative py-1 text-sm font-medium transition-colors ${
+                      isCurrent
+                        ? "text-white"
+                        : "text-white/75 hover:text-white"
+                    }`}
                   >
                     {item.label}
+                    {isCurrent && (
+                      <span className="absolute right-0 -bottom-1 left-0 h-0.5 rounded-full bg-[#e06d88]" />
+                    )}
                   </Link>
                 </li>
               );
             })}
           </ul>
-        </nav>
 
-        <div className="hidden items-center gap-2 lg:flex">
-          {currentMember ? (
-            <>
-              <Link
-                href="/my-pass"
-                aria-current={pathname === "/my-pass" ? "page" : undefined}
-                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg border border-white/20 bg-[#28125D] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#341878]"
-              >
-                <QrCode className="h-4 w-4" aria-hidden="true" />
-                My Pass
-              </Link>
-              {canAccessAdmin(currentMember.role) && (
-                <Link
-                  href="/admin"
-                  className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg bg-[#551323] px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-[#6d192e]"
-                >
-                  <Shield className="h-4 w-4" aria-hidden="true" />
-                  Admin Panel
-                </Link>
-              )}
-              <button
-                type="button"
-                onClick={handleLogout}
-                aria-label="Sign out"
-                className="inline-flex min-h-[42px] min-w-[42px] items-center justify-center rounded-lg border border-white/15 text-white/80 hover:bg-white/10 hover:text-white"
-              >
-                <LogOut className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </>
-          ) : (
-            <>
-              <Link
-                href="/join/status"
-                className="inline-flex min-h-[42px] items-center rounded-lg px-3 py-2 text-xs font-semibold text-white/85 hover:bg-white/10 hover:text-white"
-              >
-                Track Application
-              </Link>
-              <Link
-                href="/login"
-                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg bg-[#551323] px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#6d192e]"
-              >
-                <UserCheck className="h-4 w-4" aria-hidden="true" />
-                Member Login
-              </Link>
-            </>
-          )}
-        </div>
-
-        {/* Mobile Menu Button */}
-        <button
-          type="button"
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-primary-menu"
-          onClick={() => setMobileOpen((v) => !v)}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/20 bg-[#28125D] px-3 py-2 text-sm font-semibold text-white lg:hidden"
-        >
-          {mobileOpen ? (
-            <X className="h-5 w-5" aria-hidden="true" />
-          ) : (
-            <Menu className="h-5 w-5" aria-hidden="true" />
-          )}
-          <span>Menu</span>
-        </button>
-      </div>
-
-      {/* Collapsible Mobile Menu */}
-      {mobileOpen && (
-        <nav
-          id="mobile-primary-menu"
-          aria-label="Mobile Primary"
-          className="border-t border-white/15 bg-[#1B1537] px-4 py-4 lg:hidden"
-        >
-          <ul className="flex flex-col gap-1">
-            {PRIMARY_LINKS.map((item) => {
-              const isCurrent =
-                item.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(item.href);
-              return (
-                <li key={item.href}>
+          {/* Right Portal / Auth Actions & Mobile Toggle */}
+          <div className="flex items-center gap-2">
+            <div className="hidden items-center gap-2 lg:flex">
+              {currentMember ? (
+                <>
                   <Link
-                    href={item.href}
-                    aria-current={isCurrent ? "page" : undefined}
-                    onClick={() => setMobileOpen(false)}
-                    className="flex min-h-[44px] items-center rounded-lg px-3 font-medium text-white hover:bg-[#28125D]"
+                    href="/my-pass"
+                    aria-current={pathname === "/my-pass" ? "page" : undefined}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#28125d]/70 px-4 py-2 text-xs font-semibold text-white transition-all hover:border-[#e06d88]/60 hover:bg-[#28125d]"
                   >
-                    {item.label}
+                    <QrCode className="h-3.5 w-3.5 text-[#e06d88]" aria-hidden="true" />
+                    My Pass
+                  </Link>
+                  {canAccessAdmin(currentMember.role) && (
+                    <Link
+                      href="/admin"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#551323] px-4 py-2 text-xs font-semibold text-white transition-all hover:bg-[#721a30] hover:shadow-[0_0_20px_rgba(85,19,35,0.6)]"
+                    >
+                      <Shield className="h-3.5 w-3.5" aria-hidden="true" />
+                      Admin Panel
+                    </Link>
+                  )}
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    aria-label="Sign out"
+                    title="Sign out"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/75 transition-colors hover:border-[#551323] hover:bg-[#551323] hover:text-white"
+                  >
+                    <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                </>
+              ) : (
+                <>
+                  <Link
+                    href="/join/status"
+                    className="rounded-full px-3 py-2 text-xs font-medium text-white/75 transition-colors hover:text-white"
+                  >
+                    Track Status
+                  </Link>
+                  <Link
+                    href="/login"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#28125d]/60 px-4 py-2 text-xs font-semibold text-white transition-all hover:border-[#e06d88]/60 hover:bg-[#28125d]"
+                  >
+                    <UserCheck className="h-3.5 w-3.5 text-[#e06d88]" aria-hidden="true" />
+                    Portal Login
+                  </Link>
+                  <Link
+                    href="/join"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#551323] px-4 py-2 text-xs font-semibold tracking-wide text-white transition-all hover:bg-[#721a30] hover:shadow-[0_0_20px_rgba(85,19,35,0.6)]"
+                  >
+                    Join Us
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                </>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen(true)}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-primary-menu"
+              aria-label="Open menu"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#28125d]/60 text-white lg:hidden"
+            >
+              <Menu className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      {/* Mobile Slide-In Drawer */}
+      {mobileOpen && (
+        <div
+          id="mobile-primary-menu"
+          className="fixed inset-0 z-50 flex lg:hidden"
+        >
+          <div
+            className="fixed inset-0 bg-black/70 backdrop-blur-sm"
+            onClick={() => setMobileOpen(false)}
+          />
+          <nav
+            aria-label="Mobile Primary"
+            className="relative z-10 flex h-full w-80 max-w-[85vw] flex-col justify-between border-r border-white/10 bg-[#1b1537] p-6 shadow-2xl"
+          >
+            <div>
+              <div className="flex items-center justify-between">
+                <Image
+                  src="/logos/Club Logo White.png"
+                  alt="RAC Citadel"
+                  width={120}
+                  height={36}
+                  className="h-8 w-auto object-contain"
+                />
+                <button
+                  type="button"
+                  onClick={() => setMobileOpen(false)}
+                  aria-label="Close menu"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#551323] text-white"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+
+              <ul className="mt-8 space-y-2">
+                {PRIMARY_LINKS.map((item) => {
+                  const isCurrent =
+                    item.href === "/"
+                      ? pathname === "/"
+                      : pathname.startsWith(item.href);
+                  return (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        aria-current={isCurrent ? "page" : undefined}
+                        onClick={() => setMobileOpen(false)}
+                        className={`flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-semibold transition-colors ${
+                          isCurrent
+                            ? "bg-[#28125d] text-white"
+                            : "text-white/80 hover:bg-[#28125d]/50 hover:text-white"
+                        }`}
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  );
+                })}
+                <li>
+                  <Link
+                    href="/join/status"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex min-h-[44px] items-center rounded-xl px-3.5 text-sm text-white/75 hover:bg-[#28125d]/50 hover:text-white"
+                  >
+                    Track Application Status
                   </Link>
                 </li>
-              );
-            })}
-            <li className="mt-2 border-t border-white/10 pt-2">
-              <Link
-                href="/join/status"
-                onClick={() => setMobileOpen(false)}
-                className="flex min-h-[44px] items-center rounded-lg px-3 text-sm text-white/85 hover:bg-[#28125D]"
-              >
-                Track Application Status
-              </Link>
-            </li>
-            {currentMember ? (
-              <>
-                <li>
+              </ul>
+            </div>
+
+            <div className="space-y-2.5 border-t border-white/10 pt-6">
+              {currentMember ? (
+                <>
                   <Link
                     href="/my-pass"
                     onClick={() => setMobileOpen(false)}
-                    className="flex min-h-[44px] items-center gap-2 rounded-lg bg-[#28125D] px-3 text-sm font-semibold text-white"
+                    className="flex w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-[#28125d] py-3 text-sm font-semibold text-white"
                   >
-                    <QrCode className="h-4 w-4" aria-hidden="true" />
+                    <QrCode className="h-4 w-4 text-[#e06d88]" aria-hidden="true" />
                     My Digital Pass
                   </Link>
-                </li>
-                {canAccessAdmin(currentMember.role) && (
-                  <li className="mt-1">
+                  {canAccessAdmin(currentMember.role) && (
                     <Link
                       href="/admin"
                       onClick={() => setMobileOpen(false)}
-                      className="flex min-h-[44px] items-center gap-2 rounded-lg bg-[#551323] px-3 text-sm font-semibold text-white"
+                      className="flex w-full items-center justify-center gap-2 rounded-full bg-[#551323] py-3 text-sm font-semibold text-white"
                     >
                       <Shield className="h-4 w-4" aria-hidden="true" />
                       Executive Admin Panel
                     </Link>
-                  </li>
-                )}
-              </>
-            ) : (
-              <li className="mt-1">
-                <Link
-                  href="/login"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex min-h-[44px] items-center justify-center rounded-lg bg-[#551323] px-3 text-sm font-bold text-white"
-                >
-                  Member Login
-                </Link>
-              </li>
-            )}
-          </ul>
-        </nav>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileOpen(false);
+                      handleLogout();
+                    }}
+                    className="flex w-full items-center justify-center gap-2 rounded-full border border-white/15 py-2.5 text-xs font-medium text-white/75"
+                  >
+                    <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+                    Sign Out
+                  </button>
+                </>
+              ) : (
+                <>
+                  <Link
+                    href="/join"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex w-full items-center justify-center gap-2 rounded-full bg-[#551323] py-3 text-sm font-semibold text-white"
+                  >
+                    Join RAC Citadel
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    href="/login"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex w-full items-center justify-center rounded-full border border-white/20 py-2.5 text-xs font-medium text-white/80"
+                  >
+                    Member Portal Login
+                  </Link>
+                </>
+              )}
+            </div>
+          </nav>
+        </div>
       )}
-    </header>
+    </>
   );
 }

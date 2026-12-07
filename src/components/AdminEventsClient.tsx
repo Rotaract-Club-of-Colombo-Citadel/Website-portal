@@ -57,10 +57,10 @@ export function AdminEventsClient({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black text-[#1B1537] sm:text-3xl">
+          <h1 className="font-display text-2xl tracking-wide uppercase text-white sm:text-3xl">
             Events, Projects & Venue Projector QR
           </h1>
-          <p className="text-sm text-[#564D6E]">
+          <p className="mt-1 text-sm text-white/65">
             Avenue Directors can publish initiatives under their avenue and
             launch the rotating 60-second HMAC projector QR for self check-ins.
           </p>
@@ -72,7 +72,7 @@ export function AdminEventsClient({
             setError(null);
             dialogRef.current?.showModal();
           }}
-          className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-[#551323] px-5 py-2.5 text-xs font-extrabold text-white hover:bg-[#6d192e]"
+          className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#551323] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#721a30]"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
           New Event / Project
@@ -83,25 +83,25 @@ export function AdminEventsClient({
         {events.map((ev) => (
           <article
             key={ev.id}
-            className="flex flex-col justify-between rounded-2xl border border-[#DDD6EA] bg-white p-6 shadow-xs"
+            className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#28125d]/45 p-6 backdrop-blur-md"
           >
             <div>
               <div className="flex items-center justify-between gap-2">
-                <span className="rounded-full bg-[#28125D] px-3 py-1 text-xs font-bold text-white">
+                <span className="rounded-full bg-[#551323] px-3 py-1 text-[11px] font-semibold text-white">
                   {ev.avenue}
                 </span>
-                <span className="text-xs font-semibold text-[#564D6E]">
+                <span className="text-xs font-semibold text-white/60">
                   {ev.event_type.replace("_", " ")}
                 </span>
               </div>
-              <h2 className="mt-3 text-lg font-extrabold text-[#1B1537]">
+              <h2 className="mt-3 font-heading text-lg font-bold text-white">
                 {ev.title}
               </h2>
-              <p className="mt-1 text-xs text-[#564D6E]">{ev.venue}</p>
+              <p className="mt-1 text-xs text-white/65">{ev.venue}</p>
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#DDD6EA] pt-4">
-              <span className="text-xs font-bold text-[#1B1537]">
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+              <span className="text-xs font-semibold text-white/80">
                 {new Date(ev.start_time).toLocaleDateString("en-GB", {
                   day: "numeric",
                   month: "short",
@@ -111,9 +111,9 @@ export function AdminEventsClient({
 
               <Link
                 href={`/admin/events/${ev.id}/display`}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#1B1537] px-4 py-2 text-xs font-extrabold text-white hover:bg-[#28125D]"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#1b1537] px-4 py-2 text-xs font-semibold text-white ring-1 ring-white/20 hover:bg-[#28125D]"
               >
-                <MonitorPlay className="h-4 w-4 text-amber-300" aria-hidden="true" />
+                <MonitorPlay className="h-4 w-4 text-[#e06d88]" aria-hidden="true" />
                 Open Venue Projector QR
               </Link>
             </div>

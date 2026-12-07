@@ -236,12 +236,12 @@ export function SaaScannerClient({
   return (
     <div className="space-y-6">
       {/* Top Event Selector & Offline Sync Status */}
-      <div className="rounded-3xl border border-[#DDD6EA] bg-white p-5 shadow-xs sm:p-6">
+      <div className="rounded-3xl border border-white/10 bg-[#28125d]/45 p-5 shadow-xl backdrop-blur-md sm:p-6">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="flex-1">
             <label
               htmlFor="saa-event-select"
-              className="mb-1 block text-xs font-extrabold tracking-wider text-[#551323] uppercase"
+              className="mb-1.5 block text-xs font-semibold tracking-wider text-[#e06d88] uppercase"
             >
               Active Check-In Event
             </label>
@@ -249,10 +249,10 @@ export function SaaScannerClient({
               id="saa-event-select"
               value={selectedEventId}
               onChange={(e) => setSelectedEventId(e.target.value)}
-              className="w-full rounded-xl border border-[#767676] px-3.5 py-2.5 text-sm font-bold text-[#1B1537]"
+              className="w-full rounded-xl border border-white/15 bg-[#140f2b]/80 px-3.5 py-2.5 text-sm font-semibold text-white"
             >
               {events.map((ev) => (
-                <option key={ev.id} value={ev.id}>
+                <option key={ev.id} value={ev.id} className="bg-[#1b1537] text-white">
                   {ev.title} ({ev.avenue})
                 </option>
               ))}
@@ -264,16 +264,16 @@ export function SaaScannerClient({
               type="button"
               aria-pressed={simulateOffline}
               onClick={() => setSimulateOffline((v) => !v)}
-              className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-bold ${
+              className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold ${
                 simulateOffline
-                  ? "border-amber-400 bg-amber-100 text-amber-950"
-                  : "border-[#DDD6EA] bg-[#FAF9FC] text-[#1B1537]"
+                  ? "border-amber-400/50 bg-amber-950/60 text-amber-200"
+                  : "border-white/15 bg-[#140f2b]/70 text-white"
               }`}
             >
               {simulateOffline ? (
                 <CloudOff className="h-4 w-4" aria-hidden="true" />
               ) : (
-                <Wifi className="h-4 w-4 text-emerald-600" aria-hidden="true" />
+                <Wifi className="h-4 w-4 text-emerald-400" aria-hidden="true" />
               )}
               {simulateOffline ? "Offline Mode (Simulated)" : "Online"}
             </button>
@@ -283,7 +283,7 @@ export function SaaScannerClient({
                 type="button"
                 disabled={syncing || simulateOffline}
                 onClick={syncOfflineQueue}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#28125D] px-4 py-2 text-xs font-extrabold text-white disabled:opacity-50"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#551323] px-4 py-2 text-xs font-semibold text-white disabled:opacity-50"
               >
                 <RefreshCw className="h-4 w-4" aria-hidden="true" />
                 Sync Offline Queue ({queuedItems.length})
@@ -297,27 +297,27 @@ export function SaaScannerClient({
       {scanCard && (
         <div
           role="status"
-          className={`flex items-start gap-3 rounded-2xl border p-5 shadow-sm ${
+          className={`flex items-start gap-3 rounded-2xl border p-5 backdrop-blur-md ${
             scanCard.tone === "success"
-              ? "border-emerald-300 bg-emerald-50 text-emerald-950"
+              ? "border-emerald-400/30 bg-emerald-950/50 text-emerald-100"
               : scanCard.tone === "duplicate"
-              ? "border-amber-300 bg-amber-50 text-amber-950"
+              ? "border-amber-400/30 bg-amber-950/50 text-amber-100"
               : scanCard.tone === "queued"
-              ? "border-[#28125D]/30 bg-[#F2EFF8] text-[#1B1537]"
-              : "border-red-300 bg-red-50 text-red-950"
+              ? "border-white/20 bg-[#28125d]/70 text-white"
+              : "border-rose-400/30 bg-[#551323]/60 text-rose-100"
           }`}
         >
           {scanCard.tone === "error" ? (
-            <XCircle className="mt-0.5 h-6 w-6 shrink-0 text-red-600" aria-hidden="true" />
+            <XCircle className="mt-0.5 h-6 w-6 shrink-0 text-rose-300" aria-hidden="true" />
           ) : (
             <CheckCircle2
-              className="mt-0.5 h-6 w-6 shrink-0 text-emerald-600"
+              className="mt-0.5 h-6 w-6 shrink-0 text-emerald-400"
               aria-hidden="true"
             />
           )}
           <div>
-            <p className="text-base font-black">{scanCard.headline}</p>
-            <p className="text-xs font-semibold opacity-85">{scanCard.detail}</p>
+            <p className="text-base font-bold">{scanCard.headline}</p>
+            <p className="text-xs font-medium opacity-85">{scanCard.detail}</p>
           </div>
         </div>
       )}
@@ -385,12 +385,12 @@ export function SaaScannerClient({
         </div>
 
         {/* Manual Fallback: Members, Prospective Applicants & Walk-In Guests */}
-        <div className="space-y-5 rounded-3xl border border-[#DDD6EA] bg-white p-6 lg:col-span-7">
+        <div className="space-y-5 rounded-3xl border border-white/10 bg-[#28125d]/45 p-6 backdrop-blur-md lg:col-span-7">
           <div>
-            <h2 className="text-lg font-black text-[#1B1537]">
+            <h2 className="font-heading text-lg font-bold text-white">
               Manual Search & Prospective Guest Check-In
             </h2>
-            <p className="text-xs text-[#564D6E]">
+            <p className="text-xs text-white/65">
               Instant fallback for dead phone batteries or prospective members
               building their Orientation Eligibility Score.
             </p>
@@ -402,7 +402,7 @@ export function SaaScannerClient({
             </label>
             <div className="relative">
               <Search
-                className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#564D6E]"
+                className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-white/50"
                 aria-hidden="true"
               />
               <input
@@ -411,25 +411,25 @@ export function SaaScannerClient({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search member name, email, or RACC-XXXX code..."
-                className="w-full rounded-xl border border-[#767676] py-2.5 pr-4 pl-10 text-sm"
+                className="w-full rounded-xl border border-white/15 bg-[#140f2b]/80 py-2.5 pr-4 pl-10 text-sm text-white placeholder:text-white/40"
               />
             </div>
           </search>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <h3 className="text-xs font-extrabold tracking-wider text-[#28125D] uppercase">
+              <h3 className="text-xs font-semibold tracking-wider text-[#e06d88] uppercase">
                 Active Members
               </h3>
               <ul role="list" className="mt-2 space-y-2">
                 {filteredMembers.map((m) => (
                   <li
                     key={m.id}
-                    className="flex items-center justify-between gap-2 rounded-xl border border-[#DDD6EA] px-3 py-2 text-xs"
+                    className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#140f2b]/65 px-3 py-2 text-xs"
                   >
                     <div>
-                      <p className="font-bold text-[#1B1537]">{m.full_name}</p>
-                      <p className="text-[11px] text-[#564D6E]">{m.role}</p>
+                      <p className="font-bold text-white">{m.full_name}</p>
+                      <p className="text-[11px] text-white/55">{m.role}</p>
                     </div>
                     <button
                       type="button"
@@ -440,7 +440,7 @@ export function SaaScannerClient({
                           member_id: m.id,
                         })
                       }
-                      className="min-h-[34px] rounded-lg bg-[#28125D] px-2.5 py-1 font-bold text-white hover:bg-[#1B1537]"
+                      className="min-h-[34px] rounded-full bg-[#28125D] px-3 py-1 font-semibold text-white ring-1 ring-white/15 hover:bg-[#37197d]"
                     >
                       Check In
                     </button>
@@ -450,18 +450,18 @@ export function SaaScannerClient({
             </div>
 
             <div>
-              <h3 className="text-xs font-extrabold tracking-wider text-[#551323] uppercase">
+              <h3 className="text-xs font-semibold tracking-wider text-[#e06d88] uppercase">
                 Prospective Applicants (+1 Score)
               </h3>
               <ul role="list" className="mt-2 space-y-2">
                 {filteredProspectives.map((p) => (
                   <li
                     key={p.id}
-                    className="flex items-center justify-between gap-2 rounded-xl border border-[#DDD6EA] px-3 py-2 text-xs"
+                    className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#140f2b]/65 px-3 py-2 text-xs"
                   >
                     <div>
-                      <p className="font-bold text-[#1B1537]">{p.full_name}</p>
-                      <p className="text-[11px] text-[#564D6E]">
+                      <p className="font-bold text-white">{p.full_name}</p>
+                      <p className="text-[11px] text-white/55">
                         {p.reference_code} • Score: {p.orientationScore}
                       </p>
                     </div>
@@ -474,7 +474,7 @@ export function SaaScannerClient({
                           prospective_id: p.id,
                         })
                       }
-                      className="min-h-[34px] rounded-lg bg-[#551323] px-2.5 py-1 font-bold text-white hover:bg-[#6d192e]"
+                      className="min-h-[34px] rounded-full bg-[#551323] px-3 py-1 font-semibold text-white hover:bg-[#721a30]"
                     >
                       Check In
                     </button>
@@ -496,7 +496,7 @@ export function SaaScannerClient({
               });
               setGuestName("");
             }}
-            className="flex flex-wrap gap-2 border-t border-[#DDD6EA] pt-4"
+            className="flex flex-wrap gap-2 border-t border-white/10 pt-4"
           >
             <label htmlFor="walkin-guest" className="visually-hidden">
               Walk-in Guest Name
@@ -507,13 +507,13 @@ export function SaaScannerClient({
               value={guestName}
               onChange={(e) => setGuestName(e.target.value)}
               placeholder="Walk-in Guest / Visiting Rotaractor Name..."
-              className="min-w-[200px] flex-1 rounded-xl border border-[#767676] px-3.5 py-2 text-sm"
+              className="min-w-[200px] flex-1 rounded-xl border border-white/15 bg-[#140f2b]/80 px-3.5 py-2 text-sm text-white placeholder:text-white/40"
             />
             <button
               type="submit"
-              className="inline-flex min-h-[48px] items-center gap-1.5 rounded-xl border border-[#1B1537] px-4 text-xs font-extrabold text-[#1B1537] hover:bg-[#F2EFF8]"
+              className="inline-flex min-h-[48px] items-center gap-1.5 rounded-full border border-white/25 bg-[#28125D]/60 px-5 text-xs font-semibold text-white hover:bg-[#28125D]"
             >
-              <UserPlus className="h-4 w-4" aria-hidden="true" />
+              <UserPlus className="h-4 w-4 text-[#e06d88]" aria-hidden="true" />
               Log Guest
             </button>
           </form>

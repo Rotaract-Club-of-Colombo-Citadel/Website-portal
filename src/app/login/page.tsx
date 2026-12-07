@@ -96,24 +96,24 @@ export default function LoginPage() {
     <div className="mx-auto max-w-5xl px-4 py-14">
       <div className="grid gap-8 lg:grid-cols-12">
         {/* Magic Link Login */}
-        <div className="rounded-2xl border border-[#DDD6EA] bg-white p-6 shadow-xs sm:p-8 lg:col-span-6">
-          <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#1B1537] text-white">
+        <div className="rounded-3xl border border-white/10 bg-[#28125d]/45 p-6 shadow-2xl backdrop-blur-md sm:p-8 lg:col-span-6">
+          <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#551323] text-white">
             <KeyRound className="h-5 w-5" aria-hidden="true" />
           </div>
-          <h1 className="mt-4 text-2xl font-black text-[#1B1537]">
+          <h1 className="mt-4 font-display text-2xl tracking-wide uppercase text-white">
             Member & Board Sign-In
           </h1>
-          <p className="mt-2 text-sm text-[#564D6E]">
+          <p className="mt-2 text-sm text-white/70">
             Passwordless magic-link authentication restricted to active{" "}
-            <strong>Rotaract Club of Colombo Citadel</strong> members (no open
-            public sign-up).
+            <strong className="text-white">Rotaract Club of Colombo Citadel</strong>{" "}
+            members (no open public sign-up).
           </p>
 
           <form onSubmit={handleMagicSubmit} className="mt-6 space-y-4">
             {error && (
               <div
                 role="alert"
-                className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm font-medium text-red-800"
+                className="rounded-xl border border-rose-400/30 bg-[#551323]/60 p-3 text-sm font-medium text-rose-100"
               >
                 {error}
               </div>
@@ -122,7 +122,7 @@ export default function LoginPage() {
             <div>
               <label
                 htmlFor="login-email"
-                className="mb-1 block text-sm font-semibold text-[#1B1537]"
+                className="mb-1.5 block text-xs font-semibold tracking-wider text-white/80 uppercase"
               >
                 Registered Club Email
               </label>
@@ -137,14 +137,14 @@ export default function LoginPage() {
                 autoCapitalize="none"
                 spellCheck={false}
                 placeholder="president@rotaractcitadel.org"
-                className="w-full rounded-xl border border-[#767676] px-3.5 py-2.5"
+                className="w-full rounded-xl border border-white/15 bg-[#140f2b]/80 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="min-h-[48px] w-full rounded-xl bg-[#551323] px-5 py-3 text-sm font-extrabold text-white hover:bg-[#6d192e] disabled:opacity-60"
+              className="min-h-[48px] w-full rounded-full bg-[#551323] px-5 py-3 text-sm font-semibold text-white shadow-[0_8px_25px_rgba(85,19,35,0.45)] transition hover:bg-[#721a30] disabled:opacity-60"
             >
               {loading ? "Generating Link..." : "Send Magic Sign-In Link"}
             </button>
@@ -153,15 +153,15 @@ export default function LoginPage() {
           {magicResult && (
             <div
               role="status"
-              className="mt-5 rounded-xl border border-[#28125D]/30 bg-[#F2EFF8] p-4 text-sm"
+              className="mt-5 rounded-2xl border border-white/15 bg-[#140f2b]/80 p-4 text-sm"
             >
-              <p className="font-semibold text-[#1B1537]">
+              <p className="font-semibold text-white">
                 {magicResult.message}
               </p>
               {magicResult.devMagicUrl && (
                 <a
                   href={magicResult.devMagicUrl}
-                  className="mt-3 inline-flex min-h-[40px] items-center rounded-lg bg-[#28125D] px-4 py-2 text-xs font-bold text-white hover:bg-[#1B1537]"
+                  className="mt-3 inline-flex min-h-[40px] items-center rounded-full bg-[#28125D] px-4 py-2 text-xs font-semibold text-white ring-1 ring-white/20 hover:bg-[#351979]"
                 >
                   Open Instant Dev Magic Link →
                 </a>

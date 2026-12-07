@@ -251,11 +251,11 @@ export function MemberPassClient({
 
         {/* Mode 2 — Venue QR Self-Scan & Personal Attendance History */}
         <div className="space-y-6 lg:col-span-6">
-          <div className="rounded-3xl border border-[#DDD6EA] bg-white p-6 shadow-xs">
-            <h2 className="text-lg font-black text-[#1B1537]">
+          <div className="rounded-3xl border border-white/10 bg-[#28125d]/45 p-6 shadow-xl backdrop-blur-md">
+            <h2 className="font-heading text-lg font-bold text-white">
               Mode 2 — Scan Venue Projector QR
             </h2>
-            <p className="mt-1 text-xs text-[#564D6E]">
+            <p className="mt-1 text-xs text-white/65">
               At large General Meetings, scan the 60-second rotating QR code
               projected on screen (or paste its code) to check in instantly.
             </p>
@@ -264,9 +264,9 @@ export function MemberPassClient({
               <button
                 type="button"
                 onClick={() => setCameraOpen((v) => !v)}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#28125D] px-4 py-2.5 text-xs font-extrabold text-white hover:bg-[#1B1537]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#28125D] px-5 py-2.5 text-xs font-semibold text-white ring-1 ring-white/20 hover:bg-[#361a7a]"
               >
-                <Camera className="h-4 w-4" aria-hidden="true" />
+                <Camera className="h-4 w-4 text-[#e06d88]" aria-hidden="true" />
                 {cameraOpen ? "Stop Camera" : "Open Camera Scanner"}
               </button>
             </div>
@@ -274,7 +274,7 @@ export function MemberPassClient({
             {cameraOpen && (
               <div
                 id="member-venue-qr-reader"
-                className="mt-4 overflow-hidden rounded-2xl border border-[#DDD6EA]"
+                className="mt-4 overflow-hidden rounded-2xl border border-white/15 bg-[#140f2b]"
               />
             )}
 
@@ -296,11 +296,11 @@ export function MemberPassClient({
                 autoCorrect="off"
                 spellCheck={false}
                 placeholder="Or paste RACCC_VENUE:... payload"
-                className="flex-1 rounded-xl border border-[#767676] px-3 py-2 font-mono text-xs"
+                className="flex-1 rounded-xl border border-white/15 bg-[#140f2b]/80 px-3 py-2 font-mono text-xs text-white placeholder:text-white/40"
               />
               <button
                 type="submit"
-                className="min-h-[48px] rounded-xl bg-[#551323] px-4 text-xs font-extrabold text-white hover:bg-[#6d192e]"
+                className="min-h-[48px] rounded-full bg-[#551323] px-5 text-xs font-semibold text-white hover:bg-[#721a30]"
               >
                 Check In
               </button>
@@ -309,10 +309,10 @@ export function MemberPassClient({
             {selfScanMsg && (
               <div
                 role="status"
-                className={`mt-4 flex items-center gap-2 rounded-xl p-3 text-xs font-bold ${
+                className={`mt-4 flex items-center gap-2 rounded-xl border p-3 text-xs font-bold ${
                   selfScanMsg.ok
-                    ? "bg-emerald-50 text-emerald-800"
-                    : "bg-red-50 text-red-800"
+                    ? "border-emerald-400/30 bg-emerald-950/50 text-emerald-200"
+                    : "border-rose-400/30 bg-[#551323]/60 text-rose-100"
                 }`}
               >
                 {selfScanMsg.ok && (
@@ -324,30 +324,30 @@ export function MemberPassClient({
           </div>
 
           {/* Personal Attendance Log */}
-          <div className="rounded-3xl border border-[#DDD6EA] bg-white p-6 shadow-xs">
-            <h2 className="text-lg font-black text-[#1B1537]">
+          <div className="rounded-3xl border border-white/10 bg-[#28125d]/45 p-6 shadow-xl backdrop-blur-md">
+            <h2 className="font-heading text-lg font-bold text-white">
               My Verified Attendance ({history.length})
             </h2>
             {history.length === 0 ? (
-              <p className="mt-3 text-sm text-[#564D6E]">
+              <p className="mt-3 text-sm text-white/65">
                 No attendance logs recorded yet for this RI year.
               </p>
             ) : (
-              <ul role="list" className="mt-4 divide-y divide-[#DDD6EA]">
+              <ul role="list" className="mt-4 divide-y divide-white/10">
                 {history.map((item) => (
                   <li
                     key={item.id}
                     className="flex items-center justify-between gap-3 py-3 text-sm"
                   >
                     <div>
-                      <p className="font-bold text-[#1B1537]">
+                      <p className="font-semibold text-white">
                         {item.eventTitle}
                       </p>
-                      <p className="text-xs text-[#564D6E]">
+                      <p className="text-xs text-white/60">
                         {item.avenue} • {item.method.replace(/_/g, " ")}
                       </p>
                     </div>
-                    <span className="shrink-0 text-xs font-semibold text-[#28125D]">
+                    <span className="shrink-0 text-xs font-semibold text-[#e06d88]">
                       {new Date(item.checkedInAt).toLocaleDateString("en-GB", {
                         day: "numeric",
                         month: "short",

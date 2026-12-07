@@ -103,10 +103,10 @@ export function AdminMembersClient({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black text-[#1B1537] sm:text-3xl">
+          <h1 className="font-display text-2xl tracking-wide uppercase text-white sm:text-3xl">
             Club Member Roster & RBAC Promotions
           </h1>
-          <p className="text-sm text-[#564D6E]">
+          <p className="mt-1 text-sm text-white/65">
             Manage active Rotaractors, Avenue assignments, and Executive roles.
           </p>
         </div>
@@ -114,7 +114,7 @@ export function AdminMembersClient({
         <button
           type="button"
           onClick={exportCsv}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#28125D] px-4 py-2.5 text-xs font-extrabold text-white hover:bg-[#1B1537]"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#551323] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#721a30]"
         >
           <Download className="h-4 w-4" aria-hidden="true" />
           Export Roster CSV
@@ -124,7 +124,7 @@ export function AdminMembersClient({
       {msg && (
         <div
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 p-3 text-xs font-bold text-red-800"
+          className="rounded-xl border border-rose-400/30 bg-[#551323]/60 p-3 text-xs font-bold text-rose-100"
         >
           {msg}
         </div>
@@ -136,7 +136,7 @@ export function AdminMembersClient({
         </label>
         <div className="relative max-w-md">
           <Search
-            className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#564D6E]"
+            className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-white/50"
             aria-hidden="true"
           />
           <input
@@ -145,7 +145,7 @@ export function AdminMembersClient({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Filter by name, email, role, or avenue..."
-            className="w-full rounded-xl border border-[#767676] bg-white py-2.5 pr-4 pl-10 text-sm"
+            className="w-full rounded-xl border border-white/15 bg-[#140f2b]/80 py-2.5 pr-4 pl-10 text-sm text-white placeholder:text-white/40"
           />
         </div>
       </search>
@@ -179,20 +179,20 @@ export function AdminMembersClient({
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#DDD6EA]">
+          <tbody className="divide-y divide-white/10">
             {filtered.map((m) => (
-              <tr key={m.id} className="hover:bg-[#FAF9FC]">
+              <tr key={m.id} className="hover:bg-white/5">
                 <th scope="row" className="px-4 py-3">
-                  <span className="block font-bold text-[#1B1537]">
+                  <span className="block font-bold text-white">
                     {m.full_name}
                   </span>
-                  <span className="block text-xs font-normal text-[#564D6E]">
+                  <span className="block text-xs font-normal text-white/60">
                     {m.email}
                   </span>
                 </th>
                 <td
                   data-label="RI ID"
-                  className="px-4 py-3 font-mono text-xs text-[#564D6E]"
+                  className="px-4 py-3 font-mono text-xs text-white/65"
                 >
                   {m.ri_id || "—"}
                 </td>
@@ -206,16 +206,16 @@ export function AdminMembersClient({
                           role: e.target.value as MemberRole,
                         })
                       }
-                      className="min-h-[36px]! rounded-lg border border-[#DDD6EA] px-2.5 py-1 text-xs font-bold"
+                      className="min-h-[36px]! rounded-lg border border-white/15 bg-[#140f2b] px-2.5 py-1 text-xs font-semibold text-white"
                     >
                       {ALL_ROLES.map((r) => (
-                        <option key={r} value={r}>
+                        <option key={r} value={r} className="bg-[#1b1537]">
                           {ROLE_LABELS[r]}
                         </option>
                       ))}
                     </select>
                   ) : (
-                    <span className="text-xs font-bold text-[#28125D]">
+                    <span className="text-xs font-bold text-[#e06d88]">
                       {ROLE_LABELS[m.role]}
                     </span>
                   )}

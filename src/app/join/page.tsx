@@ -170,28 +170,28 @@ export default function JoinPage() {
         {result ? (
           <div
             role="status"
-            className="space-y-6 rounded-3xl border border-[#DDD6EA] bg-white p-8 shadow-sm"
+            className="space-y-6 rounded-3xl border border-white/10 bg-[#28125d]/45 p-8 shadow-2xl backdrop-blur-md"
           >
             <div className="flex items-center gap-3">
               <CheckCircle2
-                className="h-10 w-10 shrink-0 text-emerald-600"
+                className="h-10 w-10 shrink-0 text-emerald-400"
                 aria-hidden="true"
               />
               <div>
-                <h2 className="text-2xl font-black text-[#1B1537]">
+                <h2 className="font-heading text-2xl font-bold text-white">
                   {result.isDuplicate
                     ? "Active Application Located!"
                     : "Application Submitted!"}
                 </h2>
-                <p className="text-sm text-[#564D6E]">
+                <p className="text-sm text-white/70">
                   Save your personal reference code to track your onboarding
                   stage at any time.
                 </p>
               </div>
             </div>
 
-            <div className="rounded-2xl bg-[#1B1537] p-6 text-white">
-              <p className="text-xs font-bold tracking-wider text-rose-200 uppercase">
+            <div className="rounded-2xl border border-white/15 bg-[#140f2b] p-6 text-white">
+              <p className="text-xs font-semibold tracking-wider text-[#e06d88] uppercase">
                 Your Applicant Reference Code
               </p>
               <p className="mt-1 font-mono text-3xl font-black tracking-wider">
@@ -203,14 +203,14 @@ export default function JoinPage() {
             </div>
 
             {result.nextMeeting && (
-              <div className="rounded-2xl border border-[#28125D]/25 bg-[#F2EFF8] p-5">
-                <p className="text-xs font-extrabold text-[#551323] uppercase">
+              <div className="rounded-2xl border border-[#551323]/60 bg-[#1b1537]/80 p-5">
+                <p className="text-xs font-bold tracking-wider text-[#e06d88] uppercase">
                   Next Step — Attend & Build Your Orientation Score
                 </p>
-                <p className="mt-1 text-base font-extrabold text-[#1B1537]">
+                <p className="mt-1 text-base font-bold text-white">
                   {result.nextMeeting.title}
                 </p>
-                <p className="mt-1 text-xs text-[#564D6E]">
+                <p className="mt-1 text-xs text-white/70">
                   Venue: {result.nextMeeting.venue} • Mention your name at the
                   Sergeant-at-Arms desk to log prospective check-in credit.
                 </p>
@@ -222,14 +222,14 @@ export default function JoinPage() {
                 href={`/join/status?email=${encodeURIComponent(
                   result.submittedEmail
                 )}&code=${encodeURIComponent(result.reference_code)}`}
-                className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-[#551323] px-6 py-3 text-sm font-extrabold text-white hover:bg-[#6d192e]"
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#551323] px-6 py-3 text-sm font-semibold text-white hover:bg-[#721a30]"
               >
                 Open My Status Tracker
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 href="/events"
-                className="inline-flex min-h-[48px] items-center rounded-xl border border-[#DDD6EA] px-5 py-3 text-sm font-bold text-[#1B1537] hover:bg-[#F2EFF8]"
+                className="inline-flex min-h-[48px] items-center rounded-full border border-white/20 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10"
               >
                 Browse Upcoming Meetings
               </Link>
@@ -239,16 +239,16 @@ export default function JoinPage() {
           <form
             onSubmit={handleSubmit}
             aria-labelledby="join-form-heading"
-            className="space-y-6 rounded-3xl border border-[#DDD6EA] bg-white p-6 shadow-xs sm:p-10"
+            className="space-y-6 rounded-3xl border border-white/10 bg-[#28125d]/45 p-6 shadow-2xl backdrop-blur-md sm:p-10"
           >
             <div>
               <h2
                 id="join-form-heading"
-                className="text-2xl font-black text-[#1B1537]"
+                className="font-heading text-2xl font-bold text-white"
               >
                 Prospective Membership Application
               </h2>
-              <p className="mt-1 text-sm text-[#564D6E]">
+              <p className="mt-1 text-sm text-white/65">
                 Fields marked with <span aria-hidden="true">*</span> are
                 required.
               </p>
@@ -257,7 +257,7 @@ export default function JoinPage() {
             {error && (
               <div
                 role="alert"
-                className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-800"
+                className="rounded-xl border border-rose-400/30 bg-[#551323]/60 px-4 py-3 text-sm font-semibold text-rose-100"
               >
                 {error}
               </div>
@@ -278,7 +278,7 @@ export default function JoinPage() {
             <div>
               <label
                 htmlFor="join-full-name"
-                className="mb-1 block text-sm font-bold text-[#1B1537]"
+                className="mb-1.5 block text-xs font-semibold tracking-wider text-white/80 uppercase"
               >
                 Full Name <span aria-hidden="true">*</span>
               </label>
@@ -288,7 +288,7 @@ export default function JoinPage() {
                 type="text"
                 required
                 autoComplete="name"
-                className="w-full rounded-xl border border-[#767676] px-3.5 py-2.5"
+                className="w-full rounded-xl border border-white/15 bg-[#140f2b]/80 px-3.5 py-2.5 text-sm text-white"
               />
             </div>
 
@@ -296,7 +296,7 @@ export default function JoinPage() {
               <div>
                 <label
                   htmlFor="join-email"
-                  className="mb-1 block text-sm font-bold text-[#1B1537]"
+                  className="mb-1.5 block text-xs font-semibold tracking-wider text-white/80 uppercase"
                 >
                   Email Address <span aria-hidden="true">*</span>
                 </label>
@@ -309,14 +309,14 @@ export default function JoinPage() {
                   autoCorrect="off"
                   autoCapitalize="none"
                   spellCheck={false}
-                  className="w-full rounded-xl border border-[#767676] px-3.5 py-2.5"
+                  className="w-full rounded-xl border border-white/15 bg-[#140f2b]/80 px-3.5 py-2.5 text-sm text-white"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="join-phone"
-                  className="mb-1 block text-sm font-bold text-[#1B1537]"
+                  className="mb-1.5 block text-xs font-semibold tracking-wider text-white/80 uppercase"
                 >
                   Phone / WhatsApp Number <span aria-hidden="true">*</span>
                 </label>
@@ -327,7 +327,7 @@ export default function JoinPage() {
                   required
                   autoComplete="tel"
                   placeholder="+94 77 ..."
-                  className="w-full rounded-xl border border-[#767676] px-3.5 py-2.5"
+                  className="w-full rounded-xl border border-white/15 bg-[#140f2b]/80 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40"
                 />
               </div>
             </div>
@@ -335,7 +335,7 @@ export default function JoinPage() {
             <div>
               <label
                 htmlFor="join-uni"
-                className="mb-1 block text-sm font-bold text-[#1B1537]"
+                className="mb-1.5 block text-xs font-semibold tracking-wider text-white/80 uppercase"
               >
                 University, Institute, or Workplace{" "}
                 <span aria-hidden="true">*</span>
@@ -347,7 +347,7 @@ export default function JoinPage() {
                 required
                 autoComplete="organization"
                 placeholder="e.g. University of Colombo / MAS Holdings"
-                className="w-full rounded-xl border border-[#767676] px-3.5 py-2.5"
+                className="w-full rounded-xl border border-white/15 bg-[#140f2b]/80 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40"
               />
             </div>
 
@@ -355,11 +355,11 @@ export default function JoinPage() {
               aria-describedby="avenue-limit-hint"
               className="space-y-2.5"
             >
-              <legend className="text-sm font-bold text-[#1B1537]">
+              <legend className="text-xs font-semibold tracking-wider text-white/80 uppercase">
                 Preferred Avenues of Service (Choose up to 2){" "}
                 <span aria-hidden="true">*</span>
               </legend>
-              <p id="avenue-limit-hint" className="text-xs text-[#564D6E]">
+              <p id="avenue-limit-hint" className="text-xs text-white/60">
                 Selected: {selectedAvenues.length} / 2 avenues.
               </p>
               <div className="grid gap-2.5 sm:grid-cols-2">
@@ -371,8 +371,8 @@ export default function JoinPage() {
                       key={ave}
                       className={`flex items-center gap-2.5 rounded-xl border px-3.5 py-3 text-sm transition ${
                         checked
-                          ? "border-[#551323] bg-[#551323]/8 font-bold text-[#1B1537]"
-                          : "border-[#DDD6EA] text-[#1B1537]"
+                          ? "border-[#551323] bg-[#551323]/40 font-semibold text-white"
+                          : "border-white/15 bg-[#140f2b]/60 text-white/80"
                       }`}
                     >
                       <input
@@ -391,7 +391,7 @@ export default function JoinPage() {
             </fieldset>
 
             <fieldset className="space-y-2.5">
-              <legend className="text-sm font-bold text-[#1B1537]">
+              <legend className="text-xs font-semibold tracking-wider text-white/80 uppercase">
                 Skills & Interests (Optional)
               </legend>
               <div className="grid gap-2 sm:grid-cols-2">
@@ -401,7 +401,7 @@ export default function JoinPage() {
                   return (
                     <div
                       key={skill}
-                      className="flex items-center gap-2.5 rounded-xl border border-[#DDD6EA] px-3.5 py-2.5 text-sm"
+                      className="flex items-center gap-2.5 rounded-xl border border-white/15 bg-[#140f2b]/60 px-3.5 py-2.5 text-sm text-white/85"
                     >
                       <input
                         id={id}
@@ -421,14 +421,14 @@ export default function JoinPage() {
             <div>
               <label
                 htmlFor="join-motivation"
-                className="mb-1 block text-sm font-bold text-[#1B1537]"
+                className="mb-1.5 block text-xs font-semibold tracking-wider text-white/80 uppercase"
               >
                 Why would you like to join Colombo Citadel?{" "}
                 <span aria-hidden="true">*</span>
               </label>
               <span
                 id="motivation-hint"
-                className="mb-1.5 block text-xs text-[#564D6E]"
+                className="mb-1.5 block text-xs text-white/60"
               >
                 2–4 sentences about what excites you most (minimum 20
                 characters).
@@ -440,14 +440,14 @@ export default function JoinPage() {
                 minLength={20}
                 rows={4}
                 aria-describedby="motivation-hint"
-                className="w-full rounded-xl border border-[#767676] p-3.5"
+                className="w-full rounded-xl border border-white/15 bg-[#140f2b]/80 p-3.5 text-sm text-white"
               />
             </div>
 
             <button
               type="submit"
               disabled={submitting}
-              className="min-h-[52px] w-full rounded-xl bg-[#551323] px-6 py-3.5 text-sm font-extrabold text-white shadow-sm hover:bg-[#6d192e] disabled:opacity-60"
+              className="min-h-[52px] w-full rounded-full bg-[#551323] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_8px_25px_rgba(85,19,35,0.45)] transition hover:bg-[#721a30] disabled:opacity-60"
             >
               {submitting
                 ? "Submitting Application..."

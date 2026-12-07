@@ -1,9 +1,27 @@
 import type { Metadata } from "next";
+import { Montserrat, Poppins } from "next/font/google";
 import "./globals.css";
 import { getCurrentMember } from "@/lib/auth";
 import { getSiteSettings, listMembers } from "@/lib/db";
+import { Preloader } from "@/components/Preloader";
+import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
+import { TickerBar } from "@/components/TickerBar";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  variable: "--font-montserrat",
+  weight: ["500", "600", "700", "800", "900"],
+  display: "swap",
+});
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  variable: "--font-poppins",
+  weight: ["300", "400", "500", "600", "700"],
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -22,7 +40,7 @@ export default async function RootLayout({
   const settings = getSiteSettings();
   const currentMember = await getCurrentMember();
 
-  // Select one representative per role for quick preview/testing in header
+  // Select representatives per role for quick preview/testing in header
   const members = listMembers().filter((m) => m.status === "ACTIVE");
   const demoAccounts = members.slice(0, 12).map((m) => ({
     id: m.id,
@@ -32,20 +50,27 @@ export default async function RootLayout({
   }));
 
   return (
-    <html lang="en">
-      <body className="flex min-h-dvh flex-col bg-[#FAF9FC] text-[#1B1537] antialiased">
-        <a href="#content" className="skip-link visually-hidden">
-          Skip to main content
-        </a>
-        <SiteHeader
-          currentMember={currentMember}
-          demoAccounts={demoAccounts}
-          riYear={settings.ri_year}
-        />
-        <main id="content" tabIndex={-1} className="flex-1 outline-none">
-          {children}
-        </main>
-        <SiteFooter settings={settings} />
+    <html
+      lang="en"
+      className={`${montserrat.variable} ${poppins.variable}`}
+    >
+      <body className="flex min-h-dvh flex-col bg-[#1b1537] text-[#f8f7fc] antialiased selection:bg-[#551323] selection:text-white">
+        <SmoothScrollProvider>
+          <Preloader />
+          <a href="#content" className="skip-link visually-hidden">
+            Skip to main content
+          </a>
+          <TickerBar riYear={settings.ri_year} />
+          <SiteHeader
+            currentMember={currentMember}
+            demoAccounts={demoAccounts}
+            riYear={settings.ri_year}
+          />
+          <main id="content" tabIndex={-1} className="min-h-[70vh] flex-1 outline-none">
+            {children}
+          </main>
+          <SiteFooter settings={settings} />
+        </SmoothScrollProvider>
       </body>
     </html>
   );

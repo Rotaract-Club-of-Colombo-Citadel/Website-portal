@@ -1,165 +1,165 @@
 import Link from "next/link";
+import Image from "next/image";
+import {
+  Facebook,
+  Instagram,
+  Linkedin,
+  Mail,
+  MapPin,
+  Youtube,
+} from "lucide-react";
 import type { SiteSettings } from "@/lib/types";
 
 export function SiteFooter({ settings }: { settings: SiteSettings }) {
+  const socials = [
+    {
+      icon: Facebook,
+      label: "Facebook",
+      href: settings.social_links.facebook,
+    },
+    {
+      icon: Instagram,
+      label: "Instagram",
+      href: settings.social_links.instagram,
+    },
+    {
+      icon: Linkedin,
+      label: "LinkedIn",
+      href: settings.social_links.linkedin,
+    },
+    {
+      icon: Youtube,
+      label: "YouTube",
+      href: settings.social_links.youtube,
+    },
+  ].filter((s) => Boolean(s.href));
+
   return (
-    <footer className="border-t border-white/10 bg-[#1B1537] text-white">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-4">
-        <div className="md:col-span-2">
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#551323] to-[#28125D] font-black text-white ring-1 ring-white/25">
-              RC
+    <footer className="border-t border-white/10 bg-[#140f2b] text-white/80">
+      <div className="mx-auto max-w-6xl px-6 py-16">
+        <div className="grid gap-12 md:grid-cols-12">
+          {/* Brand Column */}
+          <div className="md:col-span-5">
+            <Link href="/" className="inline-block">
+              <Image
+                src="/logos/Club Logo White.png"
+                alt={settings.club_name}
+                width={160}
+                height={48}
+                className="h-10 w-auto object-contain"
+              />
+            </Link>
+            <h3 className="mt-5 font-heading text-lg font-bold text-white">
+              {settings.club_name}
+            </h3>
+            <p className="mt-2.5 max-w-sm text-sm leading-relaxed text-white/65">
+              {settings.hero_subtitle}
+            </p>
+            <div className="mt-6 flex items-center gap-3">
+              {socials.map((social) => {
+                const Icon = social.icon;
+                return (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={social.label}
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#28125d]/50 text-white/75 transition-colors hover:border-[#551323] hover:bg-[#551323] hover:text-white"
+                  >
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                );
+              })}
             </div>
-            <div>
-              <p className="text-lg font-extrabold">{settings.club_name}</p>
-              <p className="text-xs text-white/75">
-                Sponsored by {settings.sponsor_club} • {settings.district_code}
+          </div>
+
+          {/* Quick Links */}
+          <div className="md:col-span-3">
+            <h4 className="font-heading text-sm font-bold tracking-wider uppercase text-white">
+              Quick Links
+            </h4>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {[
+                { label: "Our Story & Board", href: "/about" },
+                { label: "Avenues & Projects", href: "/work" },
+                { label: "Events Calendar", href: "/events" },
+                { label: "Apply for Membership", href: "/join" },
+                { label: "Application Status", href: "/join/status" },
+                { label: "Partner With Us", href: "/partner" },
+              ].map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-white/65 transition-colors hover:text-[#e06d88]"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Official Channels */}
+          <div className="md:col-span-4">
+            <h4 className="font-heading text-sm font-bold tracking-wider uppercase text-white">
+              Official Channels
+            </h4>
+            <ul className="mt-4 space-y-3 text-sm">
+              <li className="flex items-start gap-3 text-white/70">
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#e06d88]" aria-hidden="true" />
+                <div className="space-y-1">
+                  <div>
+                    <a
+                      href={`mailto:${settings.president_email}`}
+                      className="hover:text-white"
+                    >
+                      {settings.president_email}
+                    </a>
+                  </div>
+                  <div className="text-xs text-white/55">
+                    <a
+                      href={`mailto:${settings.secretary_email}`}
+                      className="hover:text-white"
+                    >
+                      {settings.secretary_email}
+                    </a>
+                  </div>
+                </div>
+              </li>
+              <li className="flex items-start gap-3 text-white/70">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#e06d88]" aria-hidden="true" />
+                <span>
+                  Colombo, Sri Lanka · {settings.district_code}
+                </span>
+              </li>
+            </ul>
+            <div className="mt-6 rounded-2xl border border-white/10 bg-[#28125d]/40 p-4">
+              <div className="text-xs font-semibold tracking-wider uppercase text-[#e06d88]">
+                Member Portal & Pass
+              </div>
+              <p className="mt-1 text-xs text-white/65">
+                Access your rotating QR Pass, event check-ins, and Executive Command Center.
               </p>
-            </div>
-          </div>
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/80">
-            {settings.hero_subtitle}
-          </p>
-          <div className="mt-5 flex flex-wrap gap-3 text-xs font-semibold">
-            {settings.social_links.instagram && (
-              <a
-                href={settings.social_links.instagram}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full border border-white/20 bg-[#28125D] px-3.5 py-1.5 hover:bg-[#551323]"
-              >
-                Instagram
-              </a>
-            )}
-            {settings.social_links.facebook && (
-              <a
-                href={settings.social_links.facebook}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full border border-white/20 bg-[#28125D] px-3.5 py-1.5 hover:bg-[#551323]"
-              >
-                Facebook
-              </a>
-            )}
-            {settings.social_links.linkedin && (
-              <a
-                href={settings.social_links.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full border border-white/20 bg-[#28125D] px-3.5 py-1.5 hover:bg-[#551323]"
-              >
-                LinkedIn
-              </a>
-            )}
-            {settings.social_links.tiktok && (
-              <a
-                href={settings.social_links.tiktok}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full border border-white/20 bg-[#28125D] px-3.5 py-1.5 hover:bg-[#551323]"
-              >
-                TikTok
-              </a>
-            )}
-            {settings.social_links.youtube && (
-              <a
-                href={settings.social_links.youtube}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full border border-white/20 bg-[#28125D] px-3.5 py-1.5 hover:bg-[#551323]"
-              >
-                YouTube
-              </a>
-            )}
-          </div>
-        </div>
-
-        <div>
-          <h2 className="text-xs font-bold tracking-wider text-rose-200 uppercase">
-            Explore Citadel
-          </h2>
-          <ul className="mt-3 space-y-2 text-sm text-white/85">
-            <li>
-              <Link href="/about" className="hover:text-white hover:underline">
-                Our Story & Leadership
-              </Link>
-            </li>
-            <li>
-              <Link href="/work" className="hover:text-white hover:underline">
-                Avenues & Flagship Work
-              </Link>
-            </li>
-            <li>
-              <Link href="/events" className="hover:text-white hover:underline">
-                Meetings & Event Calendar
-              </Link>
-            </li>
-            <li>
-              <Link href="/join" className="hover:text-white hover:underline">
-                Apply for Membership
-              </Link>
-            </li>
-            <li>
               <Link
-                href="/join/status"
-                className="hover:text-white hover:underline"
+                href="/my-pass"
+                className="mt-2.5 inline-block text-xs font-semibold text-white underline decoration-[#551323] underline-offset-4 hover:text-[#e06d88]"
               >
-                Applicant Status Tracker
+                Open Member Portal →
               </Link>
-            </li>
-            <li>
-              <Link href="/partner" className="hover:text-white hover:underline">
-                Twin-Clubs & Sponsorships
-              </Link>
-            </li>
-          </ul>
+            </div>
+          </div>
         </div>
 
-        <div>
-          <h2 className="text-xs font-bold tracking-wider text-rose-200 uppercase">
-            Official Channels
-          </h2>
-          <dl className="mt-3 space-y-2.5 text-sm">
-            <div>
-              <dt className="text-xs text-white/65">President</dt>
-              <dd>
-                <a
-                  href={`mailto:${settings.president_email}`}
-                  className="font-medium text-white hover:underline"
-                >
-                  {settings.president_email}
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs text-white/65">Secretary</dt>
-              <dd>
-                <a
-                  href={`mailto:${settings.secretary_email}`}
-                  className="font-medium text-white hover:underline"
-                >
-                  {settings.secretary_email}
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs text-white/65">Membership Inquiries</dt>
-              <dd>
-                <a
-                  href={`mailto:${settings.membership_email}`}
-                  className="font-medium text-white hover:underline"
-                >
-                  {settings.membership_email}
-                </a>
-              </dd>
-            </div>
-          </dl>
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-white/50 sm:flex-row">
+          <p>
+            © {new Date().getFullYear()} {settings.club_name}. Sponsored by{" "}
+            {settings.sponsor_club}.
+          </p>
+          <p>
+            {settings.district_code} · RI Year {settings.ri_year} — &ldquo;{settings.ri_theme}&rdquo;
+          </p>
         </div>
-      </div>
-
-      <div className="border-t border-white/10 bg-[#140F2B] px-4 py-4 text-center text-xs text-white/65">
-        © {new Date().getFullYear()} {settings.club_name} ({settings.district_code}
-        ). RI Year {settings.ri_year} — &ldquo;{settings.ri_theme}&rdquo;.
       </div>
     </footer>
   );

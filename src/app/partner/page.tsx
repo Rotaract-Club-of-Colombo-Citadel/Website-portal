@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { CheckCircle2, Handshake } from "lucide-react";
+import { PageHero } from "@/components/PageHero";
+import { RevealMask } from "@/components/MotionPrimitives";
 
 export default function PartnerPage() {
   const [submitting, setSubmitting] = useState(false);
@@ -42,36 +44,28 @@ export default function PartnerPage() {
   }
 
   return (
-    <div>
-      <section className="bg-citadel-hero py-16 text-white">
-        <div className="mx-auto max-w-7xl px-4">
-          <p className="text-xs font-extrabold tracking-widest text-rose-200 uppercase">
-            Corporate Sponsors, Twin-Clubs & NGOs
-          </p>
-          <h1 className="mt-2 text-4xl font-black tracking-tight sm:text-5xl">
-            Partner With Colombo Citadel
-          </h1>
-          <p className="mt-3 max-w-2xl text-base text-white/85">
-            Collaborate on CSR education & sustainability projects, initiate an
-            international Twin-Club agreement, or sponsor flagship youth events.
-          </p>
-        </div>
-      </section>
+    <div className="pb-24">
+      <PageHero
+        badge="Corporate Sponsors, Twin-Clubs & NGOs"
+        title="Partner With Colombo Citadel"
+        subtitle="[PLACEHOLDER] Collaborate on CSR education & sustainability projects, initiate an international Twin-Club agreement, or sponsor flagship youth events."
+      />
 
-      <section className="mx-auto max-w-3xl px-4 py-14">
-        {submitted ? (
+      <section className="mx-auto max-w-3xl px-6 pt-14">
+        <RevealMask>
+          {submitted ? (
           <div
             role="status"
-            className="rounded-2xl border border-emerald-200 bg-white p-8 text-center shadow-sm"
+            className="rounded-3xl border border-emerald-400/30 bg-[#28125d]/50 p-10 text-center backdrop-blur-md"
           >
             <CheckCircle2
-              className="mx-auto h-12 w-12 text-emerald-600"
+              className="mx-auto h-12 w-12 text-emerald-400"
               aria-hidden="true"
             />
-            <h2 className="mt-4 text-2xl font-black text-[#1B1537]">
+            <h2 className="mt-4 font-heading text-2xl font-bold text-white">
               Partnership Inquiry Received
             </h2>
-            <p className="mt-2 text-sm text-[#564D6E]">
+            <p className="mt-2 text-sm text-white/75">
               Our President, Secretary, and relevant Avenue Director have logged
               your inquiry and will respond within 48 hours.
             </p>
@@ -79,17 +73,17 @@ export default function PartnerPage() {
         ) : (
           <form
             onSubmit={handleSubmit}
-            className="space-y-5 rounded-2xl border border-[#DDD6EA] bg-white p-6 shadow-xs sm:p-8"
+            className="space-y-5 rounded-3xl border border-white/10 bg-[#28125d]/45 p-6 shadow-2xl backdrop-blur-md sm:p-8"
           >
-            <div className="flex items-center gap-3 border-b border-[#DDD6EA] pb-4">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#28125D] text-white">
+            <div className="flex items-center gap-3 border-b border-white/10 pb-4">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#551323] text-white">
                 <Handshake className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
-                <h2 className="text-lg font-extrabold text-[#1B1537]">
+                <h2 className="font-heading text-lg font-bold text-white">
                   Official Partnership & Twin-Club Desk
                 </h2>
-                <p className="text-xs text-[#564D6E]">
+                <p className="text-xs text-white/65">
                   Direct to the Executive Board of Rotaract Club of Colombo Citadel
                 </p>
               </div>
@@ -98,7 +92,7 @@ export default function PartnerPage() {
             {error && (
               <div
                 role="alert"
-                className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-800"
+                className="rounded-xl border border-rose-400/30 bg-[#551323]/60 px-4 py-3 text-sm font-semibold text-rose-100"
               >
                 {error}
               </div>
@@ -108,7 +102,7 @@ export default function PartnerPage() {
               <div>
                 <label
                   htmlFor="partner-org"
-                  className="mb-1 block text-sm font-semibold text-[#1B1537]"
+                  className="mb-1.5 block text-xs font-semibold tracking-wider text-white/80 uppercase"
                 >
                   Organization / Rotaract Club <span aria-hidden="true">*</span>
                 </label>
@@ -118,13 +112,13 @@ export default function PartnerPage() {
                   type="text"
                   required
                   autoComplete="organization"
-                  className="w-full rounded-lg border border-[#767676] px-3.5 py-2.5"
+                  className="w-full rounded-xl border border-white/15 bg-[#1b1537]/80 px-3.5 py-2.5 text-sm text-white"
                 />
               </div>
               <div>
                 <label
                   htmlFor="partner-contact"
-                  className="mb-1 block text-sm font-semibold text-[#1B1537]"
+                  className="mb-1.5 block text-xs font-semibold tracking-wider text-white/80 uppercase"
                 >
                   Contact Person <span aria-hidden="true">*</span>
                 </label>
@@ -134,7 +128,7 @@ export default function PartnerPage() {
                   type="text"
                   required
                   autoComplete="name"
-                  className="w-full rounded-lg border border-[#767676] px-3.5 py-2.5"
+                  className="w-full rounded-xl border border-white/15 bg-[#1b1537]/80 px-3.5 py-2.5 text-sm text-white"
                 />
               </div>
             </div>
@@ -143,7 +137,7 @@ export default function PartnerPage() {
               <div>
                 <label
                   htmlFor="partner-email"
-                  className="mb-1 block text-sm font-semibold text-[#1B1537]"
+                  className="mb-1.5 block text-xs font-semibold tracking-wider text-white/80 uppercase"
                 >
                   Official Email <span aria-hidden="true">*</span>
                 </label>
@@ -156,13 +150,13 @@ export default function PartnerPage() {
                   autoCorrect="off"
                   autoCapitalize="none"
                   spellCheck={false}
-                  className="w-full rounded-lg border border-[#767676] px-3.5 py-2.5"
+                  className="w-full rounded-xl border border-white/15 bg-[#1b1537]/80 px-3.5 py-2.5 text-sm text-white"
                 />
               </div>
               <div>
                 <label
                   htmlFor="partner-phone"
-                  className="mb-1 block text-sm font-semibold text-[#1B1537]"
+                  className="mb-1.5 block text-xs font-semibold tracking-wider text-white/80 uppercase"
                 >
                   Phone / WhatsApp
                 </label>
@@ -171,16 +165,16 @@ export default function PartnerPage() {
                   name="phone"
                   type="tel"
                   autoComplete="tel"
-                  className="w-full rounded-lg border border-[#767676] px-3.5 py-2.5"
+                  className="w-full rounded-xl border border-white/15 bg-[#1b1537]/80 px-3.5 py-2.5 text-sm text-white"
                 />
               </div>
             </div>
 
             <fieldset className="space-y-2">
-              <legend className="text-sm font-semibold text-[#1B1537]">
+              <legend className="text-xs font-semibold tracking-wider text-white/80 uppercase">
                 Collaboration Category <span aria-hidden="true">*</span>
               </legend>
-              <div className="grid gap-2 sm:grid-cols-2">
+              <div className="grid gap-2.5 sm:grid-cols-2">
                 {[
                   ["SPONSORSHIP", "Corporate CSR / Event Sponsorship"],
                   ["TWIN_CLUB", "International Twin-Club / Joint Project"],
@@ -189,7 +183,7 @@ export default function PartnerPage() {
                 ].map(([val, label], i) => (
                   <div
                     key={val}
-                    className="flex items-center gap-2 rounded-lg border border-[#DDD6EA] px-3 py-2.5 text-sm"
+                    className="flex items-center gap-2 rounded-xl border border-white/15 bg-[#1b1537]/70 px-3.5 py-2.5 text-xs text-white"
                   >
                     <input
                       type="radio"
@@ -207,7 +201,7 @@ export default function PartnerPage() {
             <div>
               <label
                 htmlFor="partner-msg"
-                className="mb-1 block text-sm font-semibold text-[#1B1537]"
+                className="mb-1.5 block text-xs font-semibold tracking-wider text-white/80 uppercase"
               >
                 Proposal or Message <span aria-hidden="true">*</span>
               </label>
@@ -217,19 +211,20 @@ export default function PartnerPage() {
                 rows={4}
                 required
                 minLength={15}
-                className="w-full rounded-lg border border-[#767676] p-3.5"
+                className="w-full rounded-xl border border-white/15 bg-[#1b1537]/80 p-3.5 text-sm text-white"
               />
             </div>
 
             <button
               type="submit"
               disabled={submitting}
-              className="min-h-[48px] w-full rounded-xl bg-[#551323] px-6 py-3 text-sm font-extrabold text-white hover:bg-[#6d192e] disabled:opacity-60"
+              className="min-h-[48px] w-full rounded-full bg-[#551323] px-6 py-3 text-sm font-semibold text-white shadow-[0_8px_25px_rgba(85,19,35,0.45)] transition hover:bg-[#721a30] disabled:opacity-60"
             >
               {submitting ? "Sending Proposal..." : "Submit Partnership Proposal"}
             </button>
           </form>
         )}
+        </RevealMask>
       </section>
     </div>
   );

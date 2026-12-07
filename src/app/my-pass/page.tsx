@@ -12,17 +12,17 @@ export default async function MyPassPage() {
   if (!member) {
     return (
       <div className="mx-auto max-w-xl px-4 py-20 text-center">
-        <div className="rounded-3xl border border-[#DDD6EA] bg-white p-8 shadow-xs">
-          <h1 className="text-2xl font-black text-[#1B1537]">
+        <div className="rounded-3xl border border-white/10 bg-[#28125d]/45 p-8 shadow-2xl backdrop-blur-md">
+          <h1 className="font-display text-2xl tracking-wide uppercase text-white">
             Member Sign-In Required
           </h1>
-          <p className="mt-2 text-sm text-[#564D6E]">
+          <p className="mt-2 text-sm text-white/70">
             Sign in with your registered club email (or pick a role from the
             Preview Role selector in the header) to view your personal QR pass.
           </p>
           <Link
             href="/login"
-            className="mt-6 inline-flex min-h-[48px] items-center justify-center rounded-xl bg-[#551323] px-6 py-3 text-sm font-extrabold text-white hover:bg-[#6d192e]"
+            className="mt-6 inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#551323] px-7 py-3 text-sm font-semibold text-white hover:bg-[#721a30]"
           >
             Go to Member Login
           </Link>

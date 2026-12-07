@@ -1,24 +1,65 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  Award,
-  Calendar,
-  Compass,
-  Globe2,
-  HeartHandshake,
-  MapPin,
-  Sparkles,
-  Users,
-} from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, Calendar, Compass, MapPin } from "lucide-react";
 import {
   getClubQuickStats,
   getSiteSettings,
-  listBoardTerms,
   listPublicEvents,
 } from "@/lib/db";
+import { AvenuesSwitcher } from "@/components/AvenuesSwitcher";
 import { EventRsvpModal } from "@/components/EventRsvpModal";
+import { HeroSection } from "@/components/HeroSection";
+import {
+  AnimatedCounter,
+  ParallaxMedia,
+  RevealMask,
+  StaggerGroup,
+  StaggerItem,
+} from "@/components/MotionPrimitives";
 
 export const dynamic = "force-dynamic";
+
+const GALLERY_ITEMS = [
+  {
+    id: "gal-1",
+    tag: "Fellowship",
+    title: "[PLACEHOLDER] Citadel Installation",
+    caption: "[PLACEHOLDER] Passing the baton for a new RI Year.",
+    span: "large" as const,
+    gradientClass: "from-[#28125d] via-[#1f1347] to-[#551323]/80",
+  },
+  {
+    id: "gal-2",
+    tag: "Community",
+    title: "[PLACEHOLDER] Rural Outreach Drive",
+    caption: "[PLACEHOLDER] Empowering schools and youth across Sri Lanka.",
+    span: "wide" as const,
+    gradientClass: "from-[#551323]/80 via-[#28125d] to-[#1b1537]",
+  },
+  {
+    id: "gal-3",
+    tag: "Sports",
+    title: "[PLACEHOLDER] Inter-Club Tournament",
+    caption: "[PLACEHOLDER] Teamwork and #CitadelSpirit on the field.",
+    span: "square" as const,
+    gradientClass: "from-[#1b1537] via-[#28125d] to-[#3a166e]",
+  },
+  {
+    id: "gal-4",
+    tag: "International",
+    title: "[PLACEHOLDER] Twin-Club Exchange",
+    caption: "[PLACEHOLDER] Cross-border dialogues across RI District 3220.",
+    span: "square" as const,
+    gradientClass: "from-[#28125d] via-[#551323]/70 to-[#1b1537]",
+  },
+];
+
+const PROJECT_GRADIENTS = [
+  "from-[#28125d] via-[#3a166e] to-[#551323]",
+  "from-[#551323] via-[#3a166e] to-[#28125d]",
+  "from-[#1b1537] via-[#28125d] to-[#551323]",
+  "from-[#28125d] via-[#1b1537] to-[#6d192e]",
+];
 
 export default function HomePage() {
   const settings = getSiteSettings();
@@ -27,362 +68,312 @@ export default function HomePage() {
   const flagshipProjects = events.filter((e) => e.is_flagship).slice(0, 4);
   const nextMeeting =
     events.find((e) => e.event_type === "GENERAL_MEETING") ?? events[0];
-  const execBoard = listBoardTerms(settings.ri_year)
-    .filter((b) => b.category === "EXEC")
-    .slice(0, 5);
+
+  const impactMetrics = [
+    {
+      value: `${stats.completedProjects}+`,
+      label: "Projects",
+      note: "[PLACEHOLDER] Annual initiatives across club avenues",
+    },
+    {
+      value: "[30+]",
+      label: "Partnerships",
+      note: "[PLACEHOLDER] Collaborations with clubs & NGOs",
+    },
+    {
+      value: `${stats.activeMembers}+`,
+      label: "Active Members",
+      note: "Registered Citadel Rotaractors in portal",
+    },
+    {
+      value: `${stats.serviceHours.toLocaleString()}+`,
+      label: "Service Hours",
+      note: "[PLACEHOLDER] Dedicated to community impact",
+    },
+  ];
 
   return (
-    <div>
-      {/* 1. Regal Citadel Hero */}
-      <section className="bg-citadel-hero relative overflow-hidden text-white">
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:py-28">
-          <div className="max-w-3xl">
-            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-bold tracking-wider uppercase backdrop-blur-sm">
-              <Sparkles className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
-              <span>
-                {settings.district_code} • RI Year {settings.ri_year}: &ldquo;
-                {settings.ri_theme}&rdquo;
-              </span>
-            </div>
+    <div className="overflow-x-hidden">
+      {/* 1. Full-Bleed Dark Hero with Preloader-Synchronized Choreography */}
+      <HeroSection
+        districtCode={settings.district_code}
+        riYear={settings.ri_year}
+        heroSubtitle={settings.hero_subtitle}
+      />
 
-            <h1 className="mt-6 text-4xl font-black tracking-tight sm:text-6xl sm:leading-[1.08]">
-              Where Young Leaders Engineer Lasting Impact.
-            </h1>
-
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/85">
-              {settings.hero_subtitle}
-            </p>
-
-            <div className="mt-9 flex flex-wrap items-center gap-4">
-              <Link
-                href="/join"
-                className="inline-flex min-h-[50px] items-center gap-2 rounded-xl bg-[#551323] px-6 py-3.5 text-sm font-extrabold text-white shadow-lg ring-1 ring-white/20 transition hover:bg-[#6d192e]"
-              >
-                Apply to Join Citadel
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <Link
-                href="/work"
-                className="inline-flex min-h-[50px] items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/20"
-              >
-                Explore Our Work
-              </Link>
-            </div>
+      {/* 2. Theme of the Year Breather */}
+      <section className="border-y border-white/10 bg-[#140f2b]/50 py-14">
+        <div className="mx-auto flex max-w-5xl flex-col items-center justify-center gap-5 px-6 text-center">
+          <RevealMask>
+            <Image
+              src="/logos/RI Theme White - White.png"
+              alt="Rotary International Theme"
+              width={160}
+              height={56}
+              className="mx-auto h-12 w-auto object-contain opacity-90"
+            />
+          </RevealMask>
+          <div>
+            <RevealMask delay={0.05}>
+              <p className="text-[11px] font-semibold tracking-[0.28em] uppercase text-[#e06d88]">
+                Theme of the Year ({settings.ri_year})
+              </p>
+            </RevealMask>
+            <RevealMask delay={0.12}>
+              <p className="mt-2 font-display text-2xl tracking-wider uppercase text-white sm:text-3xl">
+                {settings.ri_theme}
+              </p>
+            </RevealMask>
           </div>
-
-          {/* Live Impact Counters */}
-          <dl className="mt-16 grid grid-cols-2 gap-4 rounded-2xl border border-white/15 bg-[#1B1537]/75 p-6 backdrop-blur-md sm:grid-cols-4 sm:gap-8 sm:p-8">
-            <div>
-              <dt className="text-xs font-semibold tracking-wider text-white/70 uppercase">
-                Active Strength
-              </dt>
-              <dd className="mt-1 text-3xl font-black text-white sm:text-4xl">
-                {stats.activeMembers}+
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs font-semibold tracking-wider text-white/70 uppercase">
-                Projects Delivered
-              </dt>
-              <dd className="mt-1 text-3xl font-black text-white sm:text-4xl">
-                {stats.completedProjects}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs font-semibold tracking-wider text-white/70 uppercase">
-                Service Hours
-              </dt>
-              <dd className="mt-1 text-3xl font-black text-white sm:text-4xl">
-                {stats.serviceHours.toLocaleString()}+
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs font-semibold tracking-wider text-white/70 uppercase">
-                Years of Heritage
-              </dt>
-              <dd className="mt-1 text-3xl font-black text-white sm:text-4xl">
-                {stats.yearsOfService} Yrs
-              </dd>
-            </div>
-          </dl>
         </div>
       </section>
 
-      {/* 2. Our Story & Three Core Rotaract Pillars */}
-      <section className="mx-auto max-w-7xl px-4 py-20">
+      {/* 3. Who We Are + 4 Impact Stat Cards */}
+      <section className="mx-auto max-w-6xl px-6 py-24">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="text-xs font-extrabold tracking-widest text-[#551323] uppercase">
-              Our Heritage & Mission
-            </p>
-            <h2 className="mt-2 text-3xl font-black tracking-tight text-[#1B1537] sm:text-4xl">
-              Rooted in Service, Driven by Fellowship.
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#564D6E]">
-              Chartered under the mentorship of the{" "}
-              <strong className="text-[#1B1537]">{settings.sponsor_club}</strong>{" "}
-              within {settings.district_code}, the Rotaract Club of Colombo
-              Citadel brings together undergraduates and young professionals to
-              tackle real socio-economic challenges across Sri Lanka while
-              forging lifelong leadership skills.
-            </p>
-            <div className="mt-6">
+            <div className="mb-3 h-0.5 w-10 bg-[#551323]" />
+            <RevealMask>
+              <p className="text-xs font-semibold tracking-[0.25em] uppercase text-[#e06d88]">
+                About Us
+              </p>
+            </RevealMask>
+            <RevealMask delay={0.08}>
+              <h2 className="mt-3 font-display text-4xl tracking-wide uppercase text-white sm:text-5xl">
+                Who We Are
+              </h2>
+            </RevealMask>
+            <RevealMask delay={0.15}>
+              <p className="mt-5 text-sm leading-relaxed text-white/75 md:text-base">
+                [PLACEHOLDER] Chartered under the mentorship of the{" "}
+                <strong className="text-white">{settings.sponsor_club}</strong>{" "}
+                within {settings.district_code}, the Rotaract Club of Colombo
+                Citadel is a dynamic, youth-led service organization uniting
+                undergraduates and young professionals to engineer lasting
+                community impact and lifelong leadership.
+              </p>
+            </RevealMask>
+            <RevealMask delay={0.22}>
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 text-sm font-extrabold text-[#28125D] hover:text-[#551323]"
+                className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[#e06d88] transition-colors hover:text-white"
               >
-                Read Our Story & Meet the {settings.ri_year} Board
+                Read Our Story & Meet the Board
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-            </div>
+            </RevealMask>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-3 lg:col-span-7">
-            {[
-              {
-                icon: Award,
-                title: "Effective Leadership",
-                desc: "Directing multi-avenue teams, managing project budgets, and learning directly from C-suite Rotarian mentors.",
-              },
-              {
-                icon: HeartHandshake,
-                title: "Responsible Citizenship",
-                desc: "Sustainable grassroots initiatives in rural STEM education, health, and environmental stewardship.",
-              },
-              {
-                icon: Globe2,
-                title: "Global Understanding",
-                desc: "Twin-Club agreements across South Asia, Rotasia delegations, and cross-border youth collaborations.",
-              },
-            ].map((pillar) => (
-              <div
-                key={pillar.title}
-                className="rounded-2xl border border-[#DDD6EA] bg-white p-6 shadow-xs"
+          <StaggerGroup className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
+            {impactMetrics.map((metric) => (
+              <StaggerItem
+                key={metric.label}
+                className="group relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#28125d]/80 to-[#1b1537] p-7 transition-all hover:border-[#551323]"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#28125D] text-white">
-                  <pillar.icon className="h-5 w-5" aria-hidden="true" />
+                <div className="pointer-events-none absolute -right-8 -bottom-8 h-24 w-24 rounded-full bg-[#551323]/30 blur-2xl transition-opacity group-hover:opacity-100" />
+                <div className="font-display text-4xl tracking-wide text-[#e06d88] sm:text-5xl">
+                  <AnimatedCounter value={metric.value} />
                 </div>
-                <h3 className="mt-4 text-lg font-extrabold text-[#1B1537]">
-                  {pillar.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#564D6E]">
-                  {pillar.desc}
-                </p>
-              </div>
+                <div className="mt-2 font-heading text-xs font-bold tracking-[0.2em] uppercase text-white">
+                  {metric.label}
+                </div>
+                <p className="mt-1.5 text-xs text-white/55">{metric.note}</p>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
         </div>
       </section>
 
-      {/* 3. Our Work — Flagship Projects Showcase */}
-      <section className="border-y border-[#DDD6EA] bg-[#F2EFF8] py-20">
-        <div className="mx-auto max-w-7xl px-4">
-          <div className="flex flex-wrap items-end justify-between gap-4">
+      {/* 4. Interactive Avenues of Service Switcher */}
+      <AvenuesSwitcher />
+
+      {/* 5. Recent Projects Showcase */}
+      <section className="relative py-24">
+        <div className="pointer-events-none absolute top-0 left-0 h-80 w-80 rounded-full bg-[#551323]/25 blur-[120px]" />
+
+        <div className="relative z-10 mx-auto max-w-6xl px-6">
+          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <div>
-              <p className="text-xs font-extrabold tracking-widest text-[#551323] uppercase">
-                Our Work Across 6 Avenues
-              </p>
-              <h2 className="mt-2 text-3xl font-black tracking-tight text-[#1B1537] sm:text-4xl">
-                Flagship Initiatives & Community Footprint
-              </h2>
+              <div className="mb-3 h-0.5 w-10 bg-[#551323]" />
+              <RevealMask>
+                <p className="text-xs font-semibold tracking-[0.25em] uppercase text-[#e06d88]">
+                  Our Work
+                </p>
+              </RevealMask>
+              <RevealMask delay={0.08}>
+                <h2 className="mt-2 font-display text-4xl tracking-wide uppercase text-white sm:text-5xl">
+                  Recent Projects
+                </h2>
+              </RevealMask>
             </div>
+
             <Link
               href="/work"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#28125D] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#1B1537]"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#28125d]/60 px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:border-[#551323] hover:bg-[#551323]"
             >
-              Filter All Avenues & Projects
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              View All Projects
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {flagshipProjects.map((proj) => (
-              <article
-                key={proj.id}
-                className="flex flex-col justify-between rounded-2xl border border-[#DDD6EA] bg-white p-6 shadow-xs transition hover:shadow-md"
+          <StaggerGroup className="mt-12 flex snap-x gap-6 overflow-x-auto pb-4 lg:grid lg:grid-cols-4 lg:overflow-visible lg:pb-0">
+            {flagshipProjects.map((project, idx) => (
+              <StaggerItem
+                key={project.id}
+                className="min-w-[270px] snap-start lg:min-w-0"
               >
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="rounded-full bg-[#551323] px-3 py-1 text-xs font-bold text-white">
-                      {proj.avenue}
-                    </span>
-                    <span className="text-xs font-semibold text-[#564D6E]">
-                      {new Date(proj.start_time).toLocaleDateString("en-GB", {
-                        day: "numeric",
-                        month: "short",
-                        year: "numeric",
-                      })}
-                    </span>
-                  </div>
-                  <h3 className="mt-4 text-xl font-extrabold text-[#1B1537]">
-                    {proj.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#564D6E]">
-                    {proj.summary}
-                  </p>
-                </div>
-
-                <div className="mt-6 border-t border-[#DDD6EA] pt-4">
-                  <dl className="grid grid-cols-3 gap-2">
-                    {Object.entries(proj.impact_stats)
-                      .slice(0, 3)
-                      .map(([label, val]) => (
-                        <div key={label}>
-                          <dt className="text-[11px] font-medium text-[#564D6E]">
-                            {label}
-                          </dt>
-                          <dd className="text-base font-black text-[#28125D]">
-                            {String(val)}
-                          </dd>
-                        </div>
-                      ))}
-                  </dl>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Upcoming General Meeting Spotlight */}
-      {nextMeeting && (
-        <section className="mx-auto max-w-7xl px-4 py-20">
-          <div className="bg-citadel-panel rounded-3xl p-8 text-white shadow-xl sm:p-12">
-            <div className="grid items-center gap-8 lg:grid-cols-12">
-              <div className="lg:col-span-8">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3.5 py-1 text-xs font-bold tracking-wider uppercase">
-                  <Compass className="h-3.5 w-3.5" aria-hidden="true" />
-                  Next Open Assembly • Prospective Guests Welcome
-                </span>
-                <h2 className="mt-4 text-2xl font-black sm:text-4xl">
-                  {nextMeeting.title}
-                </h2>
-                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
-                  {nextMeeting.description}
-                </p>
-                <div className="mt-6 flex flex-wrap gap-6 text-sm text-white/90">
-                  <span className="inline-flex items-center gap-2">
-                    <Calendar className="h-4 w-4 text-amber-300" aria-hidden="true" />
-                    {new Date(nextMeeting.start_time).toLocaleString("en-GB", {
-                      weekday: "short",
-                      day: "numeric",
-                      month: "long",
-                      year: "numeric",
-                      hour: "2-digit",
-                      minute: "2-digit",
-                    })}
-                  </span>
-                  <span className="inline-flex items-center gap-2">
-                    <MapPin className="h-4 w-4 text-amber-300" aria-hidden="true" />
-                    {nextMeeting.venue}
-                  </span>
-                </div>
-              </div>
-
-              <div className="flex flex-col items-start gap-3 lg:col-span-4 lg:items-end">
-                <EventRsvpModal
-                  eventId={nextMeeting.id}
-                  eventTitle={nextMeeting.title}
-                  buttonLabel="Reserve Your Seat (RSVP)"
-                />
                 <Link
-                  href="/events"
-                  className="text-xs font-bold text-white/85 underline underline-offset-4 hover:text-white"
+                  href={`/work?avenue=${encodeURIComponent(project.avenue)}`}
+                  className="group flex h-full flex-col justify-between rounded-3xl border border-white/10 bg-[#28125d]/45 p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#551323] hover:bg-[#28125d]/80 hover:shadow-[0_16px_40px_rgba(85,19,35,0.28)]"
                 >
-                  View Full Club Calendar →
+                  <div>
+                    <span className="inline-block rounded-full border border-white/15 bg-[#1b1537]/80 px-3 py-1 text-[10px] font-semibold tracking-wider uppercase text-[#e06d88]">
+                      {project.avenue}
+                    </span>
+
+                    <div
+                      className={`mt-5 flex h-36 w-full items-end justify-between rounded-2xl border border-white/10 bg-gradient-to-br ${
+                        PROJECT_GRADIENTS[idx % PROJECT_GRADIENTS.length]
+                      } p-4 transition-transform duration-300 group-hover:scale-[1.02]`}
+                    >
+                      <span className="text-[10px] font-medium tracking-widest uppercase text-white/60">
+                        [PLACEHOLDER PHOTO]
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="mt-6">
+                    <div className="text-xs font-bold text-white/40">
+                      {String(idx + 1).padStart(2, "0")} /
+                    </div>
+                    <h3 className="mt-1 font-heading text-base font-bold text-white transition-colors group-hover:text-[#e06d88]">
+                      [PLACEHOLDER] {project.title}
+                    </h3>
+                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-white/65">
+                      {project.summary}
+                    </p>
+                  </div>
                 </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
 
-      {/* 5. Executive Board Preview */}
-      <section className="mx-auto max-w-7xl px-4 pb-20">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-xs font-extrabold tracking-widest text-[#551323] uppercase">
-              Leadership {settings.ri_year}
-            </p>
-            <h2 className="mt-2 text-3xl font-black text-[#1B1537]">
-              Executive Committee
-            </h2>
-          </div>
-          <Link
-            href="/about#board"
-            className="text-sm font-extrabold text-[#28125D] hover:text-[#551323]"
-          >
-            View All Directors & Past Presidents →
-          </Link>
+          {/* Upcoming General Meeting Spotlight */}
+          {nextMeeting && (
+            <RevealMask delay={0.1}>
+              <div className="mt-16 overflow-hidden rounded-3xl border border-[#551323]/60 bg-gradient-to-br from-[#28125d]/90 via-[#1f1347] to-[#1b1537] p-8 shadow-2xl sm:p-10">
+                <div className="grid items-center gap-8 lg:grid-cols-12">
+                  <div className="lg:col-span-8">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#1b1537]/80 px-3.5 py-1 text-[11px] font-semibold tracking-wider uppercase text-[#e06d88]">
+                      <Compass className="h-3.5 w-3.5" aria-hidden="true" />
+                      Next Open Assembly · Prospective Guests Welcome
+                    </span>
+                    <h3 className="mt-4 font-heading text-2xl font-extrabold text-white sm:text-3xl">
+                      [PLACEHOLDER] {nextMeeting.title}
+                    </h3>
+                    <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">
+                      {nextMeeting.description}
+                    </p>
+                    <div className="mt-5 flex flex-wrap gap-6 text-xs font-medium text-white/80 sm:text-sm">
+                      <span className="inline-flex items-center gap-2">
+                        <Calendar className="h-4 w-4 text-[#e06d88]" aria-hidden="true" />
+                        {new Date(nextMeeting.start_time).toLocaleString("en-GB", {
+                          weekday: "short",
+                          day: "numeric",
+                          month: "long",
+                          year: "numeric",
+                          hour: "2-digit",
+                          minute: "2-digit",
+                        })}
+                      </span>
+                      <span className="inline-flex items-center gap-2">
+                        <MapPin className="h-4 w-4 text-[#e06d88]" aria-hidden="true" />
+                        {nextMeeting.venue}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col items-start gap-3 lg:col-span-4 lg:items-end">
+                    <EventRsvpModal
+                      eventId={nextMeeting.id}
+                      eventTitle={nextMeeting.title}
+                      buttonLabel="Reserve Your Seat (RSVP)"
+                    />
+                    <Link
+                      href="/events"
+                      className="text-xs font-semibold text-white/80 underline decoration-[#551323] underline-offset-4 hover:text-[#e06d88]"
+                    >
+                      View Full Club Calendar →
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </RevealMask>
+          )}
         </div>
-
-        <ul
-          role="list"
-          className="mt-8 grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5"
-        >
-          {execBoard.map((leader) => (
-            <li
-              key={leader.id}
-              className="rounded-2xl border border-[#DDD6EA] bg-white p-5 shadow-xs"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-[#1B1537] via-[#28125D] to-[#551323] text-sm font-black text-white">
-                {leader.member_name
-                  .replace("Rtr. ", "")
-                  .split(" ")
-                  .slice(0, 2)
-                  .map((s) => s[0])
-                  .join("")}
-              </div>
-              <p className="mt-4 text-xs font-bold tracking-wide text-[#551323] uppercase">
-                {leader.title}
-              </p>
-              <p className="mt-1 text-base font-extrabold text-[#1B1537]">
-                {leader.member_name}
-              </p>
-              {leader.email && (
-                <a
-                  href={`mailto:${leader.email}`}
-                  className="mt-2 inline-block text-xs text-[#564D6E] hover:text-[#28125D] hover:underline"
-                >
-                  {leader.email}
-                </a>
-              )}
-            </li>
-          ))}
-        </ul>
       </section>
 
-      {/* 6. Why Join Citadel CTA */}
-      <section className="border-t border-[#DDD6EA] bg-[#1B1537] py-16 text-white">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-4 md:flex-row md:items-center">
-          <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 text-xs font-extrabold tracking-widest text-rose-300 uppercase">
-              <Users className="h-4 w-4" aria-hidden="true" />
-              Prospective Intake Open ({settings.ri_year})
-            </span>
-            <h2 className="mt-2 text-3xl font-black">
-              Ready to Lead, Compete, and Serve with Colombo Citadel?
-            </h2>
-            <p className="mt-2 text-sm text-white/80 sm:text-base">
-              Apply in under 2 minutes to receive your personal reference code
-              and an invitation to our next General Meeting.
-            </p>
+      {/* 6. Photo Gallery Grid */}
+      <section className="border-t border-white/10 bg-[#140f2b]/60 py-24">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="text-center">
+            <div className="mx-auto mb-3 h-0.5 w-10 bg-[#551323]" />
+            <RevealMask>
+              <p className="text-xs font-semibold tracking-[0.25em] uppercase text-[#e06d88]">
+                Gallery
+              </p>
+            </RevealMask>
+            <RevealMask delay={0.08}>
+              <h2 className="mt-2 font-display text-4xl tracking-wide uppercase text-white sm:text-5xl">
+                Glimpse of #CitadelSpirit
+              </h2>
+            </RevealMask>
+            <RevealMask delay={0.14}>
+              <p className="mt-3 text-sm text-white/65">
+                Moments of fellowship, service, and impact.
+              </p>
+            </RevealMask>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href="/join"
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-[#551323] px-6 py-3 text-sm font-extrabold text-white hover:bg-[#6d192e]"
-            >
-              Start Application
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <Link
-              href="/join/status"
-              className="inline-flex min-h-[48px] items-center rounded-xl border border-white/25 bg-[#28125D] px-5 py-3 text-sm font-bold text-white hover:bg-[#351979]"
-            >
-              Check Application Status
-            </Link>
-          </div>
+
+          <StaggerGroup className="mt-12 grid gap-4 md:grid-cols-3 md:grid-rows-2">
+            {GALLERY_ITEMS.map((item) => {
+              const spanClasses =
+                item.span === "large"
+                  ? "md:col-span-1 md:row-span-2 min-h-[280px] md:min-h-[420px]"
+                  : item.span === "wide"
+                    ? "md:col-span-2 min-h-[200px]"
+                    : "min-h-[200px]";
+
+              return (
+                <StaggerItem
+                  key={item.id}
+                  className={`group relative overflow-hidden rounded-3xl border border-white/10 transition-all hover:border-[#551323] ${spanClasses}`}
+                >
+                  <ParallaxMedia offset={16} className="h-full w-full">
+                    <div
+                      className={`flex h-full min-h-full flex-col justify-between bg-gradient-to-br ${item.gradientClass} p-6`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="rounded-full bg-[#1b1537]/75 px-3 py-1 text-[10px] font-semibold tracking-wider uppercase text-[#e06d88]">
+                          {item.tag}
+                        </span>
+                        <span className="text-[10px] tracking-widest uppercase text-white/45">
+                          [PLACEHOLDER]
+                        </span>
+                      </div>
+
+                      <div className="mt-12">
+                        <h3 className="font-heading text-lg font-bold text-white">
+                          {item.title}
+                        </h3>
+                        <p className="mt-1 text-xs text-white/75">{item.caption}</p>
+                      </div>
+                    </div>
+                  </ParallaxMedia>
+                </StaggerItem>
+              );
+            })}
+          </StaggerGroup>
         </div>
       </section>
     </div>
