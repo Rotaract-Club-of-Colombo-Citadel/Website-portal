@@ -109,6 +109,11 @@ function BoardPortraitCard({ member }: { member: BoardTerm }) {
         <h3 className="mt-2.5 font-heading text-lg font-bold text-white">
           {member.member_name}
         </h3>
+        {member.category === "PAST_PRESIDENT" && (
+          <p className="mt-1 text-xs font-semibold tracking-wider uppercase text-[#e06d88]">
+            RI Year {member.ri_year}
+          </p>
+        )}
         {member.email && (
           <a
             href={`mailto:${member.email}`}
@@ -282,21 +287,13 @@ export default function AboutPage() {
           <div className="h-px flex-1 bg-white/15" />
         </div>
 
-        <StaggerGroup as="ul" role="list" className="mt-8 grid gap-4 sm:grid-cols-3">
+        <StaggerGroup
+          as="ul"
+          role="list"
+          className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
+        >
           {pastPresidents.map((pp) => (
-            <StaggerItem
-              as="li"
-              key={pp.id}
-              className="rounded-2xl border border-white/10 bg-[#28125d]/40 p-6 backdrop-blur-md"
-            >
-              <span className="inline-block rounded-full bg-[#551323] px-3 py-1 text-[10px] font-semibold tracking-wider uppercase text-white">
-                RI Year {pp.ri_year}
-              </span>
-              <p className="mt-3 font-heading text-lg font-bold text-white">
-                {pp.member_name}
-              </p>
-              <p className="mt-1 text-xs text-white/65">{pp.title}</p>
-            </StaggerItem>
+            <BoardPortraitCard key={pp.id} member={pp} />
           ))}
         </StaggerGroup>
       </section>

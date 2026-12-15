@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import {
   motion,
   useReducedMotion,
@@ -25,6 +24,7 @@ export function HeroSection({
   heroSubtitle,
 }: HeroSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const prefersReduced = useReducedMotion();
   const [heroReady, setHeroReady] = useState(false);
 
@@ -33,6 +33,16 @@ export function HeroSection({
     offset: ["start start", "end start"],
   });
   const bgParallaxY = useTransform(scrollYProgress, [0, 1], ["0%", "14%"]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (prefersReduced) {
+      video.pause();
+    } else {
+      video.play().catch(() => {});
+    }
+  }, [prefersReduced]);
 
   useEffect(() => {
     if (prefersReduced) {
@@ -59,7 +69,7 @@ export function HeroSection({
       ref={sectionRef}
       className="relative flex min-h-[82vh] items-center justify-center overflow-hidden bg-[#1b1537] px-6 py-24 text-center"
     >
-      {/* Full-bleed Hero Background Image with gentle scale-down + scroll parallax */}
+      {/* Full-bleed Hero Background Video with gentle scale-down + scroll parallax */}
       <motion.div
         style={prefersReduced ? undefined : { y: bgParallaxY }}
         initial={prefersReduced ? false : { scale: 1.1 }}
@@ -67,13 +77,17 @@ export function HeroSection({
         transition={{ duration: 1.4, ease: EDITORIAL_EASE }}
         className="pointer-events-none absolute inset-0"
       >
-        <Image
-          src="/images/hero-bg.jpg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="h-full w-full object-cover opacity-35"
+        <video
+          ref={videoRef}
+          src="/videos/hero-bg.mp4"
+          poster="/images/hero-bg.JPG"
+          autoPlay={!prefersReduced}
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-100"
         />
       </motion.div>
 
@@ -159,7 +173,7 @@ export function HeroSection({
             transition={{ duration: 0.75, delay: 0.34, ease: EDITORIAL_EASE }}
             className="text-base leading-relaxed text-white/75 md:text-lg"
           >
-            [PLACEHOLDER] {heroSubtitle}
+            {heroSubtitle}
           </motion.p>
         </div>
 
